@@ -1,0 +1,554 @@
+/* Modern High-Fidelity Dashboard Styles */
+.dashboard-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Greeting Hero Banner */
+.welcome-banner {
+  background: linear-gradient(135deg, #0d9488 0%, #10b981 50%, #059669 100%);
+  border-radius: var(--radius-xl);
+  padding: 38px 42px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 16px 36px rgba(13, 148, 136, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  bottom: -60px;
+  left: 20%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.welcome-text h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.welcome-text p {
+  font-size: 16px;
+  opacity: 0.95;
+  max-width: 600px;
+}
+
+.welcome-cta {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 5;
+}
+
+.welcome-cta .btn-white {
+  background: #ffffff;
+  color: var(--primary-dark);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.welcome-cta .btn-white:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 4 Health Stat Cards Grid */
+.health-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.health-stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.health-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(13, 148, 136, 0.3);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.stat-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.stat-icon-wrap.teal { background: linear-gradient(135deg, var(--primary-light), var(--primary-subtle)); color: var(--primary); }
+.stat-icon-wrap.green { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; }
+.stat-icon-wrap.blue { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+.stat-icon-wrap.orange { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #d97706; }
+
+.stat-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.stat-value small {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* BMI Visual Meter Bar */
+.bmi-meter-bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: 14px 0 6px;
+  position: relative;
+  background: #f1f5f9;
+}
+
+.bmi-meter-bar .segment { height: 100%; }
+.bmi-meter-bar .seg-under { background: #38bdf8; width: 25%; }
+.bmi-meter-bar .seg-healthy { background: #10b981; width: 35%; }
+.bmi-meter-bar .seg-over { background: #f59e0b; width: 20%; }
+.bmi-meter-bar .seg-obese { background: #f43f5e; width: 20%; }
+
+.bmi-pointer-pin {
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 16px;
+  background: #0f172a;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Energy & Macronutrient Section */
+.macros-hero-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+}
+
+.macro-panel {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.macro-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.macro-flex-row {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Calorie Ring SVG */
+.calorie-circle-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.calorie-circle-wrap svg {
+  transform: rotate(-90deg);
+  width: 150px;
+  height: 150px;
+}
+
+.calorie-circle-wrap circle {
+  fill: none;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.calorie-track {
+  stroke: #f1f5f9;
+}
+
+.calorie-bar {
+  stroke: url(#calorieGradient);
+  stroke-dasharray: 377;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.calorie-center-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.calorie-center-text strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.calorie-center-text span {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Macro Bars List */
+.macro-bars-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.macro-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.macro-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.macro-progress-track {
+  height: 11px;
+  background: #f1f5f9;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.macro-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.macro-progress-fill.protein { background: linear-gradient(90deg, #10b981, #0d9488); box-shadow: 0 0 8px rgba(16, 185, 129, 0.3); }
+.macro-progress-fill.carbs { background: linear-gradient(90deg, #38bdf8, #2563eb); box-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
+.macro-progress-fill.fats { background: linear-gradient(90deg, #fbbf24, #d97706); box-shadow: 0 0 8px rgba(251, 191, 36, 0.3); }
+
+/* Water Tracker Card */
+.water-card {
+  background: linear-gradient(145deg, #f0fdfa, #e0f2fe);
+  border: 1.5px solid #bae6fd;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+
+.water-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.water-amount {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 800;
+  color: #0369a1;
+  margin: 12px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.water-glasses-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 18px;
+}
+
+.water-glass-icon {
+  width: 32px;
+  height: 36px;
+  border: 2px solid #38bdf8;
+  border-radius: 6px 6px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.water-glass-icon:hover {
+  transform: scale(1.1);
+  border-color: #0284c7;
+}
+
+.water-glass-icon.filled {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(56, 189, 248, 0.35);
+}
+
+/* AI Active Protocol Banner */
+.ai-protocol-card {
+  background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+  border: 1.5px solid #f0abfc;
+  border-radius: var(--radius-lg);
+  padding: 24px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 4px 20px rgba(217, 70, 239, 0.08);
+}
+
+.ai-protocol-info h3 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #86198f;
+  margin-bottom: 4px;
+}
+
+.ai-protocol-info p {
+  font-size: 14px;
+  color: #701a75;
+}
+
+/* Meals Strip */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.meal-card-item {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.meal-card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+.meal-card-top {
+  padding: 16px 22px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meal-card-type {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--primary);
+  letter-spacing: 0.8px;
+}
+
+.meal-card-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.meal-card-body {
+  padding: 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.meal-card-body h4 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.meal-card-body p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.meal-macro-pills {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meal-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
+}
+
+@media (max-width: 1100px) {
+  .health-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .macros-hero-grid { grid-template-columns: 1fr; }
+  .meals-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 26px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .welcome-text h1 {
+    font-size: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  .welcome-text p {
+    font-size: 14px;
+  }
+
+  .welcome-cta {
+    width: 100%;
+  }
+
+  .welcome-cta .btn {
+    width: 100%;
+  }
+
+  .meals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .macro-panel {
+    padding: 20px;
+  }
+
+  .water-card {
+    padding: 20px;
+  }
+
+  .ai-protocol-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .ai-protocol-card .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .health-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .health-stat-card {
+    padding: 18px 16px;
+  }
+
+  .macro-flex-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .macro-bars-list {
+    width: 100%;
+  }
+
+  .water-amount {
+    font-size: 30px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Dietitian & Nutrition Studio — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/ai_chat.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item active">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="user-avatar" id="sidebar-user-avatar">AS</div>
+          <div class="user-info">
+            <strong id="sidebar-user-name">User Account</strong>
+            <small id="sidebar-user-email">user@smarthealth.com</small>
+          </div>
+        </div>
+        <button class="logout-btn" id="sidebar-logout-btn">
+          <span>⇦</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>AI Dietitian & Nutrition Studio</h2>
+          <p>Personalized dietary consulting, symptom analysis, and instant precision meal planning</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" id="btn-quick-plan">
+            <span>✦</span> Generate Full Diet Plan
+          </button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="ai-studio-layout">
+          <!-- Left Column: Interactive Chat -->
+          <section class="chat-container">
+            <div class="chat-header">
+              <div class="chat-assistant-info">
+                <div class="ai-avatar">🤖</div>
+                <div>
+                  <h3>Smart AI Nutritionist</h3>
+                  <p>Trained in precision macronutrients & dietary care</p>
+                </div>
+              </div>
+              <span class="badge badge-green">● Active Session</span>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="chat-messages" id="chat-messages-container">
+              <!-- Initial Welcome Message -->
+              <div class="message-row assistant">
+                <div class="ai-avatar" style="width: 32px; height: 32px; font-size: 16px; flex-shrink: 0;">🤖</div>
+                <div class="message-bubble">
+                  <p>Namaste! I am your <strong>AI Nutritionist & Dietitian</strong>. 🥗</p>
+                  <p>I analyze your metabolic stats, health conditions, and cuisine preferences to build realistic, culturally authentic meal plans (like Poha, Thepla, Dal-Roti-Shaak-Bhat, Khichdi-Kadhi, and healthy Indian snacks). Ask me for recipes, food swaps, or personalized dietary advice!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Suggestions Bar -->
+            <div class="quick-prompts-bar">
+              <button class="prompt-pill" onclick="sendQuickPrompt('Generate my personalized Indian / Gujarati diet plan')">⚡ Generate Indian Diet Plan</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('What is a healthy Gujarati lunch with roti, dal, and shaak?')">🍱 Gujarati Lunch Advice</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('Give me normal healthy Indian breakfast options')">🥣 Indian Breakfasts</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('What are light Indian dinner options like khichdi?')">🍲 Light Dinner Ideas</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('Healthy Indian snacks like roasted makhana and chana')">🥜 Indian Snacks</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('High protein vegetarian foods in Indian households')">🌱 High Protein Veg</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('I want healthy food without exotic or expensive ingredients')">🔄 Simple Home Foods</button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <div class="chat-input-area">
+              <form class="chat-form" id="ai-chat-form">
+                <input 
+                  type="text" 
+                  id="ai-chat-input" 
+                  class="chat-input" 
+                  placeholder="Ask a question or enter your health condition..."
+                  autocomplete="off"
+                  required
+                >
+                <button type="submit" class="btn btn-primary" id="ai-send-btn">
+                  <span>Send</span>
+                  <span>↗</span>
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Right Column: Live Diet Plan Protocol Card -->
+          <section class="diet-plan-preview-panel" id="diet-plan-panel">
+            <div class="diet-plan-header">
+              <div class="diet-plan-title-box">
+                <span class="badge badge-teal" style="margin-bottom: 6px;">ACTIVE DIETARY PROTOCOL</span>
+                <h2 id="plan-display-title">Personalized Nutrition Protocol</h2>
+                <p id="plan-display-condition">Engineered for your unique metabolic profile & health targets</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-apply-plan-top">
+                <span>✓</span> Apply to My Meal Plan
+              </button>
+            </div>
+
+            <!-- Exact Targets Hero Box -->
+            <div class="exact-targets-card">
+              <div class="targets-title">EXACT DAILY NUTRITIONAL TARGETS</div>
+              <div class="targets-metric-grid">
+                <div class="target-item">
+                  <strong id="target-calories">2,000</strong>
+                  <span>kcal / day</span>
+                </div>
+                <div class="target-item prot">
+                  <strong id="target-protein">130g</strong>
+                  <span>Protein</span>
+                </div>
+                <div class="target-item carbs">
+                  <strong id="target-carbs">225g</strong>
+                  <span>Carbs</span>
+                </div>
+                <div class="target-item fats">
+                  <strong id="target-fats">65g</strong>
+                  <span>Fats</span>
+                </div>
+                <div class="target-item water">
+                  <strong id="target-water">2.8L</strong>
+                  <span>Water (11 gl)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Meal Schedule Timeline -->
+            <h3 style="font-size: 16px; margin-bottom: 12px;">Full-Day Meal Schedule</h3>
+            <div class="meal-timeline" id="plan-timeline-container">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Dietary Guidelines Box -->
+            <div class="diet-guidelines-box" id="plan-guidelines-container">
+              <h4><span>🌿</span> Dietary & Wellness Guidelines</h4>
+              <ul id="plan-guidelines-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-full" id="btn-apply-plan-bottom">
+              <span>✓</span> Apply This Diet Plan to Dashboard & Grocery List
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ai_chat.js"></script>
+</body>
+</html>

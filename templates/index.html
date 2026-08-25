@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHealth Eats — Personalized Nutrition, AI Dietitian & Body Evolution</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <style>
+    .landing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .landing-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .landing-hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .landing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-subtle);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .landing-hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      color: var(--text-main);
+      letter-spacing: -1.5px;
+    }
+    .landing-hero h1 span {
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .landing-hero p {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    @media (max-width: 1024px) {
+      .landing-hero h1 { font-size: 42px; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 0 20px; }
+      .landing-header { padding: 18px 24px; }
+    }
+    @media (max-width: 640px) {
+      .landing-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+        padding: 16px;
+        text-align: center;
+      }
+      .landing-hero {
+        padding: 40px 16px 36px;
+      }
+      .landing-hero h1 {
+        font-size: 28px;
+        letter-spacing: -0.5px;
+      }
+      .landing-hero p {
+        font-size: 15px;
+        margin-bottom: 24px;
+      }
+      .hero-cta-row {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+      }
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin: 24px auto 50px;
+        gap: 16px;
+      }
+      .feature-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="landing-header">
+    <a href="/" class="landing-brand">
+      <span class="brand-badge">◒</span>
+      <span>SmartHealth Eats</span>
+    </a>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <a href="/login" class="btn btn-outline">Sign In</a>
+      <a href="/onboarding" class="btn btn-primary">Start Health Assessment ↗</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="landing-hero">
+    <div class="landing-badge">
+      <span>✦</span> Smart Health & Personalized Nutrition OS
+    </div>
+    <h1>Personalized Nutrition, <span>AI Diet Plans</span> & Weekly Body Evolution</h1>
+    <p>
+      Diagnose your BMI and lifestyle rhythm, chat with an AI Nutritionist for any health condition (Diabetes, PCOS, Hypertension, Fatty Liver), receive exact daily Protein, Carbs, Fats, and Water targets, and track your body transformation weekly.
+    </p>
+    <div class="hero-cta-row">
+      <a href="/onboarding" class="btn btn-primary btn-lg">Begin 4-Phase Assessment ↗</a>
+      <a href="/dashboard" class="btn btn-outline btn-lg">Explore Live Dashboard</a>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>4-Phase Health Baseline</h3>
+      <p>Diagnostic BMI calculation with visual scale gauge, lifestyle momentum scoring, and automatic private database history storage.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Nutritionist Chatbox</h3>
+      <p>Describe any health condition in your own words. Receive full-day meal schedules with exact daily calories, protein, carbs, fats, and water intake.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3>Weekly Body Evolution</h3>
+      <p>Check in each week with your updated weight and measurements. The engine compares results against your initial baseline and previous week, detailing body transformation progress.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🍽️</div>
+      <h3>Smart Meal Planner</h3>
+      <p>Seamlessly convert your AI diet protocol into structured breakfast, lunch, and dinner plans with custom meal swaps.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🛒</div>
+      <h3>Auto-Synced Grocery List</h3>
+      <p>Ingredients from your personalized diet plan automatically generate a organized shopping checklist.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h3>Evidence-Based Dietary Rules</h3>
+      <p>Actionable nutritional guidelines: specific superfoods to prioritize, foods to avoid, and optimal nutrient timing.</p>
+    </div>
+  </section>
+
+</body>
+</html>

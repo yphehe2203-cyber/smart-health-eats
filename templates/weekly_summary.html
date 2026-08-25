@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Insights & Adherence — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item active">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/dashboard" class="btn btn-outline btn-sm btn-full">← Back to Today</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Weekly Health & Nutrition Readout</h2>
+          <p>Holistic analysis of adherence, hydration, and macronutrient balance</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="/weekly-checkin" class="btn btn-primary btn-sm">Log New Check-In ↗</a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- Summary Stats Grid -->
+        <div class="health-cards-grid" style="margin-bottom: 24px;">
+          <article class="health-stat-card">
+            <div class="stat-header">
+              <span class="stat-eyebrow">AVG CALORIE ADHERENCE</span>
+              <div class="stat-icon-wrap teal">🎯</div>
+            </div>
+            <div class="stat-value">92%</div>
+            <div class="badge badge-green">High Compliance</div>
+          </article>
+
+          <article class="health-stat-card">
+            <div class="stat-header">
+              <span class="stat-eyebrow">PROTEIN GOAL HIT</span>
+              <div class="stat-icon-wrap green">🥩</div>
+            </div>
+            <div class="stat-value">6 <small>/ 7 days</small></div>
+            <div class="badge badge-green">Optimal Anabolism</div>
+          </article>
+
+          <article class="health-stat-card">
+            <div class="stat-header">
+              <span class="stat-eyebrow">HYDRATION AVERAGE</span>
+              <div class="stat-icon-wrap blue">💧</div>
+            </div>
+            <div class="stat-value">2.6 <small>L/day</small></div>
+            <div class="badge badge-blue">88% of target</div>
+          </article>
+
+          <article class="health-stat-card">
+            <div class="stat-header">
+              <span class="stat-eyebrow">LIFESTYLE MOMENTUM</span>
+              <div class="stat-icon-wrap orange">⚡</div>
+            </div>
+            <div class="stat-value">85 <small>/100</small></div>
+            <div class="badge badge-yellow">Steady Progress</div>
+          </article>
+        </div>
+
+        <!-- Macro Balance Breakdown -->
+        <div class="card" style="margin-bottom: 24px;">
+          <h3 class="card-title">Macronutrient Balance Across the Week</h3>
+          <p class="card-subtitle">Consistency in protein, complex carbs, and healthy fats</p>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+                <span>Monday</span>
+                <span>1,920 kcal • 135g Protein • 90% target</span>
+              </div>
+              <div style="height: 10px; background: #f1f5f9; border-radius: 9999px; overflow: hidden;">
+                <div style="width: 90%; height: 100%; background: var(--primary);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+                <span>Tuesday</span>
+                <span>2,010 kcal • 140g Protein • 95% target</span>
+              </div>
+              <div style="height: 10px; background: #f1f5f9; border-radius: 9999px; overflow: hidden;">
+                <div style="width: 95%; height: 100%; background: var(--primary);"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+                <span>Wednesday</span>
+                <span>1,880 kcal • 128g Protein • 88% target</span>
+              </div>
+              <div style="height: 10px; background: #f1f5f9; border-radius: 9999px; overflow: hidden;">
+                <div style="width: 88%; height: 100%; background: var(--primary);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+</body>
+</html>
+

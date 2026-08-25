@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Indian Meal Planner — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+  <style>
+    .day-selector-pills {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 24px;
+    }
+    .day-pill-btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .day-pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .day-pill-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .day-pill-btn.active small {
+      color: #ccfbf1;
+    }
+    .day-pill-btn small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .cuisine-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .cuisine-chip {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cuisine-chip.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .meal-card-rich {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      transition: all 0.2s ease;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+    .meal-card-rich:hover {
+      border-color: #99f6e4;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .meal-type-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+    .macro-pill-wrap {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .macro-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+    .macro-pill.p { background: #dcfce7; color: #15803d; }
+    .macro-pill.c { background: #e0f2fe; color: #0369a1; }
+    .macro-pill.f { background: #fef3c7; color: #b45309; }
+
+    /* Recipe Modal */
+    .recipe-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .recipe-modal-overlay.active {
+      display: flex;
+    }
+    .recipe-modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    @media (max-width: 768px) {
+      .meal-card-rich {
+        grid-template-columns: 1fr;
+        padding: 18px 16px;
+        gap: 14px;
+      }
+      .recipe-modal-card {
+        padding: 20px 16px;
+        max-height: 90vh;
+        width: 95%;
+      }
+      .day-pill-btn {
+        min-width: 85px;
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item active">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/dashboard" class="btn btn-outline btn-sm btn-full">← Back to Today</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Weekly Meal Planner</h2>
+          <p>Authentic, rotating Indian & Gujarati home meals tailored to your exact metabolic goals</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="/ai-nutritionist" class="btn btn-primary btn-sm">
+            <span>🤖</span> Customize via AI Nutritionist
+          </a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- Cuisine Preference Filter Bar -->
+        <div class="cuisine-filter-bar">
+          <span style="font-size: 13px; font-weight: 700; color: var(--text-muted); margin-right: 4px;">Cuisine Style:</span>
+          <button class="cuisine-chip active" data-cuisine="gujarati">🇮🇳 Gujarati & Western</button>
+          <button class="cuisine-chip" data-cuisine="indian">🇮🇳 Indian Homestyle</button>
+          <button class="cuisine-chip" data-cuisine="north_indian">🇮🇳 North Indian</button>
+          <button class="cuisine-chip" data-cuisine="south_indian">🇮🇳 South Indian</button>
+          <button class="cuisine-chip" data-cuisine="jain">🙏 Jain</button>
+          <button class="cuisine-chip" data-cuisine="international">🌍 International</button>
+        </div>
+
+        <!-- 7-Day Selector Pills -->
+        <div class="day-selector-pills" id="day-selector-pills">
+          <button class="day-pill-btn active" data-day="1">
+            <strong>Day 1</strong>
+            <small>Monday</small>
+          </button>
+          <button class="day-pill-btn" data-day="2">
+            <strong>Day 2</strong>
+            <small>Tuesday</small>
+          </button>
+          <button class="day-pill-btn" data-day="3">
+            <strong>Day 3</strong>
+            <small>Wednesday</small>
+          </button>
+          <button class="day-pill-btn" data-day="4">
+            <strong>Day 4</strong>
+            <small>Thursday</small>
+          </button>
+          <button class="day-pill-btn" data-day="5">
+            <strong>Day 5</strong>
+            <small>Friday</small>
+          </button>
+          <button class="day-pill-btn" data-day="6">
+            <strong>Day 6</strong>
+            <small>Saturday</small>
+          </button>
+          <button class="day-pill-btn" data-day="7">
+            <strong>Day 7</strong>
+            <small>Sunday</small>
+          </button>
+        </div>
+
+        <!-- Day Summary Header Card -->
+        <div class="card" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #f0fdfa, #f8fafc); border-color: #99f6e4;">
+          <div>
+            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
+              <span class="badge badge-teal" id="selected-day-badge">DAY 1 SCHEDULE</span>
+              <span class="badge badge-green" id="selected-cuisine-badge">GUJARATI & WESTERN INDIAN</span>
+            </div>
+            <h3 style="font-size: 20px; color: var(--text-main); font-weight: 800;" id="day-title-text">Monday's Home Nutrition Rhythm</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px;" id="day-summary-text">Calibrated with wholesome Indian staples — rich in protein, dietary fiber, and healthy spices.</p>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 22px; font-weight: 800; color: var(--primary);" id="day-total-cals">2,000 kcal</div>
+            <div style="font-size: 12px; color: var(--text-muted);" id="day-macro-summary">130g P • 210g C • 65g F</div>
+          </div>
+        </div>
+
+        <!-- Meals Container -->
+        <div id="planner-meals-container">
+          <!-- Dynamically populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Interactive Recipe Modal -->
+  <div class="recipe-modal-overlay" id="recipe-modal">
+    <div class="recipe-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+        <div>
+          <span class="badge badge-teal" style="margin-bottom: 6px;">HOMESTYLE RECIPE</span>
+          <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="modal-recipe-title">Nutritious Moong Dal Vegetable Khichdi</h2>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" id="modal-recipe-meta">⏱ Prep: 10 mins | Cook: 15 mins | Servings: 2</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeRecipeModal()" style="padding: 4px 10px; font-size: 16px;">✕</button>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h4 style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">🛒 Ingredients:</h4>
+        <ul id="modal-ingredients-list" style="padding-left: 20px; font-size: 13px; line-height: 1.8; color: var(--text-muted);">
+        </ul>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h4 style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">👨‍🍳 Preparation Steps:</h4>
+        <ol id="modal-steps-list" style="padding-left: 20px; font-size: 13px; line-height: 1.8; color: var(--text-main);">
+        </ol>
+      </div>
+
+      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 14px; margin-bottom: 20px;">
+        <strong style="color: #15803d; font-size: 13px; display: block; margin-bottom: 4px;">💡 Dietitian Nutrition Tip:</strong>
+        <p style="font-size: 13px; color: #166534; line-height: 1.6;" id="modal-dietitian-tip"></p>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn btn-outline btn-sm" onclick="closeRecipeModal()">Close</button>
+        <a href="/ai-nutritionist" class="btn btn-primary btn-sm">Ask AI Nutritionist About This Dish ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/meal_planner.js"></script>
+</body>
+</html>

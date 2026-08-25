@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+
+# Database (optional - keep if you want fresh DB on new machines)
+*.sqlite3
+*.db-journal
+
+# VS Code & IDEs
+.idea/
+*.swp
+*.swo

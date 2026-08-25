@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item active">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="user-avatar" id="sidebar-user-avatar">AS</div>
+          <div class="user-info">
+            <strong id="sidebar-user-name">User Account</strong>
+            <small id="sidebar-user-email">user@smarthealth.com</small>
+          </div>
+        </div>
+        <button class="logout-btn" id="sidebar-logout-btn">
+          <span>⇦</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Personal Health & Nutrition Dashboard</h2>
+          <p>Real-time metabolic diagnostics, macro adherence, and daily meal timeline</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="/weekly-checkin" class="btn btn-outline btn-sm">
+            <span>+</span> Log Weekly Check-In
+          </a>
+          <a href="/ai-nutritionist" class="btn btn-primary btn-sm">
+            <span>🤖</span> AI Nutritionist
+          </a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="dashboard-grid">
+          <!-- Hero Greeting Banner -->
+          <section class="welcome-banner">
+            <div class="welcome-text">
+              <h1 id="welcome-heading">Welcome back, Health Champion! 👋</h1>
+              <p id="welcome-subheading">Your tailored nutrition protocol is active and primed for today's health targets.</p>
+            </div>
+            <div class="welcome-cta">
+              <a href="/ai-nutritionist" class="btn btn-white btn-sm">
+                <span>✦</span> Consult AI Dietitian
+              </a>
+            </div>
+          </section>
+
+          <!-- 4 Core Health Metric Cards -->
+          <section class="health-cards-grid">
+            <!-- 1. BMI Card -->
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">BMI DIAGNOSTIC</span>
+                <div class="stat-icon-wrap teal">📊</div>
+              </div>
+              <div class="stat-value" id="card-bmi-value">22.8</div>
+              <div id="card-bmi-badge" class="badge badge-green">Healthy Weight</div>
+              
+              <!-- Scale Gauge -->
+              <div class="bmi-meter-bar">
+                <div class="segment seg-under"></div>
+                <div class="segment seg-healthy"></div>
+                <div class="segment seg-over"></div>
+                <div class="segment seg-obese"></div>
+                <div class="bmi-pointer-pin" id="bmi-pointer" style="left: 45%;"></div>
+              </div>
+              <div class="stat-label">Ideal: 18.5 – 24.9 kg/m²</div>
+            </article>
+
+            <!-- 2. Lifestyle Score Card -->
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">LIFESTYLE MOMENTUM</span>
+                <div class="stat-icon-wrap green">⌁</div>
+              </div>
+              <div class="stat-value" id="card-lifestyle-score">88 <small>/100</small></div>
+              <div id="card-lifestyle-badge" class="badge badge-green">Optimal Vitality</div>
+              <div class="stat-label" style="margin-top: 14px;" id="card-lifestyle-label">Sleep: 8.0h • Exercise: 45 min</div>
+            </article>
+
+            <!-- 3. Current Weight Card -->
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">CURRENT BODY WEIGHT</span>
+                <div class="stat-icon-wrap blue">⚖️</div>
+              </div>
+              <div class="stat-value" id="card-weight-value">70.0 <small>kg</small></div>
+              <div id="card-weight-delta-badge" class="badge badge-blue">Baseline Set</div>
+              <div class="stat-label" style="margin-top: 14px;" id="card-ideal-range">Ideal Range: 58.0 – 72.0 kg</div>
+            </article>
+
+            <!-- 4. Health Condition Card -->
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">HEALTH PROTOCOL</span>
+                <div class="stat-icon-wrap orange">🩺</div>
+              </div>
+              <div class="stat-value" style="font-size: 24px;" id="card-condition-name">General Health</div>
+              <div id="card-goal-badge" class="badge badge-yellow">Weight Loss</div>
+              <div class="stat-label" style="margin-top: 14px;">Protocol: Active</div>
+            </article>
+          </section>
+
+          <!-- Energy & Macronutrient Hero Section -->
+          <section class="macros-hero-grid">
+            <!-- Calorie & Macro Progress -->
+            <div class="macro-panel">
+              <div class="macro-panel-header">
+                <div>
+                  <h3 class="card-title">Daily Energy & Macronutrients</h3>
+                  <p class="card-subtitle" style="margin-bottom: 0;">Prescribed by your AI Nutrition Protocol</p>
+                </div>
+                <span class="badge badge-teal" id="macro-goal-label">Weight Deficit</span>
+              </div>
+
+              <div class="macro-flex-row">
+                <!-- SVG Calorie Ring -->
+                <div class="calorie-circle-wrap">
+                  <svg viewBox="0 0 150 150">
+                    <defs>
+                      <linearGradient id="calorieGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0d9488" />
+                        <stop offset="100%" stop-color="#10b981" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="calorie-track" cx="75" cy="75" r="60" />
+                    <circle class="calorie-bar" id="calorie-svg-bar" cx="75" cy="75" r="60" />
+                  </svg>
+                  <div class="calorie-center-text">
+                    <strong id="macro-cal-remaining">1,480</strong>
+                    <span>kcal left</span>
+                  </div>
+                </div>
+
+                <!-- Macro Progress Bars -->
+                <div class="macro-bars-list">
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>🥩 Protein</span>
+                      <span id="label-protein">45g / 135g</span>
+                    </div>
+                    <div class="macro-progress-track">
+                      <div class="macro-progress-fill protein" id="fill-protein" style="width: 33%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>🌾 Carbohydrates</span>
+                      <span id="label-carbs">90g / 210g</span>
+                    </div>
+                    <div class="macro-progress-track">
+                      <div class="macro-progress-fill carbs" id="fill-carbs" style="width: 42%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="macro-bar-item">
+                    <div class="macro-bar-label">
+                      <span>🥑 Healthy Fats</span>
+                      <span id="label-fats">22g / 65g</span>
+                    </div>
+                    <div class="macro-progress-track">
+                      <div class="macro-progress-fill fats" id="fill-fats" style="width: 34%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hydration Tracker -->
+            <div class="water-card">
+              <div class="water-header">
+                <div>
+                  <span class="stat-eyebrow" style="color: #0369a1;">HYDRATION TARGET</span>
+                  <h3 style="font-size: 20px; color: #0c4a6e; font-weight: 800;">Daily Water Goal</h3>
+                </div>
+                <span class="badge badge-blue" id="water-badge-label">35ml / kg Rule</span>
+              </div>
+
+              <div>
+                <div class="water-amount" id="water-display-text">1.8 <small style="font-size: 18px; color: #0284c7;">/ 2.8 L</small></div>
+                <p style="font-size: 13px; color: #0284c7;" id="water-glasses-count">7 of 11 glasses logged today</p>
+                <div class="water-glasses-row" id="water-glasses-container">
+                  <!-- Dynamically rendered -->
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-sm btn-full" id="btn-add-water" style="background: linear-gradient(135deg, #0284c7, #0369a1); border: none;">
+                <span>💧</span> +1 Glass (250ml)
+              </button>
+            </div>
+          </section>
+
+          <!-- Active AI Protocol Banner -->
+          <section class="ai-protocol-card" id="active-protocol-banner">
+            <div class="ai-protocol-info">
+              <span class="badge badge-purple" style="margin-bottom: 6px;">ACTIVE NUTRITION PROTOCOL</span>
+              <h3 id="protocol-title">Custom Metabolic Nutrition Protocol</h3>
+              <p id="protocol-desc">Generated by AI based on your body diagnostic inputs and lifestyle targets.</p>
+            </div>
+            <a href="/ai-nutritionist" class="btn btn-primary btn-sm">
+              <span>🤖</span> Open AI Nutritionist
+            </a>
+          </section>
+
+          <!-- Today's Meal Plan Timeline -->
+          <section>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+              <div>
+                <h3 class="card-title">Today's Meal Schedule</h3>
+                <p class="card-subtitle" style="margin-bottom: 0;">Prescribed nutrition plan synchronized with your macro goals</p>
+              </div>
+              <a href="/meal-planner" class="btn btn-outline btn-sm">View Full Week Planner →</a>
+            </div>
+
+            <div class="meals-grid" id="dashboard-meals-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

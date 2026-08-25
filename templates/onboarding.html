@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Phase Health Baseline Setup — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/onboarding.css">
+</head>
+<body>
+  <div class="onboarding-wrap">
+    <div class="onboarding-card-box">
+      <!-- Header -->
+      <div class="stepper-header">
+        <span class="brand-icon">🌱</span>
+        <h1>Let's Personalize Your Health OS</h1>
+        <p>Complete these 4 phases to calculate your BMI baseline, metabolic targets, and AI diet plan.</p>
+      </div>
+
+      <!-- Step Progress Bar -->
+      <div class="step-progress-track">
+        <div class="step-progress-fill" id="step-progress-fill"></div>
+      </div>
+
+      <!-- Phase Indicators -->
+      <div class="phase-indicators">
+        <div class="phase-node active" id="phase-node-1">
+          <span class="phase-num">1</span>
+          <span>Basic Stats</span>
+        </div>
+        <div class="phase-node" id="phase-node-2">
+          <span class="phase-num">2</span>
+          <span>Health Goals</span>
+        </div>
+        <div class="phase-node" id="phase-node-3">
+          <span class="phase-num">3</span>
+          <span>Conditions & Diet</span>
+        </div>
+        <div class="phase-node" id="phase-node-4">
+          <span class="phase-num">4</span>
+          <span>Baseline Review</span>
+        </div>
+      </div>
+
+      <!-- Phase 1: Basic Credentials & Body Measurements -->
+      <div class="phase-step active" id="phase-step-1">
+        <h2>Phase 1: Basic Information & Daily Rhythm</h2>
+        <p class="phase-desc">We use these exact measurements for Mifflin-St Jeor BMR and WHO BMI classification.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age (years)</label>
+            <input type="number" id="age" value="28" min="10" max="110" required>
+          </div>
+          <div class="form-group">
+            <label for="gender">Biological Sex</label>
+            <select id="gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="height_cm">Height (cm)</label>
+            <input type="number" id="height_cm" value="175" min="80" max="250" required>
+          </div>
+          <div class="form-group">
+            <label for="weight_kg">Current Weight (kg)</label>
+            <input type="number" id="weight_kg" value="74" min="20" max="300" step="0.1" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="activity_level">Daily Activity Level</label>
+            <select id="activity_level">
+              <option value="sedentary">Sedentary (mostly seated desk work)</option>
+              <option value="light">Lightly Active (light walking 1-3 days/wk)</option>
+              <option value="moderate" selected>Moderately Active (exercise 3-5 days/wk)</option>
+              <option value="active">Very Active (hard exercise 6-7 days/wk)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sleep_hours">Average Sleep (hours/night)</label>
+            <input type="number" id="sleep_hours" value="7.5" min="0" max="24" step="0.5" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exercise_minutes">Exercise / Movement (minutes/day)</label>
+          <input type="number" id="exercise_minutes" value="45" min="0" max="600" required>
+        </div>
+      </div>
+
+      <!-- Phase 2: Health Goals -->
+      <div class="phase-step" id="phase-step-2">
+        <h2>Phase 2: What is Your Primary Health Goal?</h2>
+        <p class="phase-desc">This tunes your calorie target deficit/surplus and macronutrient distribution ratios.</p>
+
+        <div class="goals-select-grid">
+          <div class="goal-card-option selected" data-goal="weight-loss">
+            <span class="goal-icon">📉</span>
+            <div>
+              <h3>Healthy Weight Loss</h3>
+              <p>Moderate caloric deficit with high protein to burn fat while preserving lean muscle.</p>
+            </div>
+          </div>
+
+          <div class="goal-card-option" data-goal="muscle-gain">
+            <span class="goal-icon">💪</span>
+            <div>
+              <h3>Muscle Gain & Hypertrophy</h3>
+              <p>Caloric surplus calibrated with 2.0g/kg protein to stimulate muscle growth.</p>
+            </div>
+          </div>
+
+          <div class="goal-card-option" data-goal="maintenance">
+            <span class="goal-icon">⚖️</span>
+            <div>
+              <h3>Weight Maintenance</h3>
+              <p>Maintain current weight while optimizing energy, vitality, and metabolic health.</p>
+            </div>
+          </div>
+
+          <div class="goal-card-option" data-goal="manage-condition">
+            <span class="goal-icon">🩺</span>
+            <div>
+              <h3>Manage Health Condition</h3>
+              <p>Specialized low-glycemic, cardioprotective, or hormonal balance meal plans.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3: Dietary Restrictions, Cuisine & Health Conditions -->
+      <div class="phase-step" id="phase-step-3">
+        <h2>Phase 3: Dietary, Cuisine & Health Preferences</h2>
+        <p class="phase-desc">Specify your regional cuisine and any medical condition for a realistic, familiar meal plan.</p>
+
+        <div class="form-row" style="margin-bottom: 20px;">
+          <div class="form-group">
+            <label for="cuisine-select">Regional Cuisine Preference</label>
+            <select id="cuisine-select">
+              <option value="gujarati" selected>🇮🇳 Gujarati & Western Indian (Default)</option>
+              <option value="indian">🇮🇳 Indian (General Everyday Homestyle)</option>
+              <option value="north_indian">🇮🇳 North Indian Homestyle</option>
+              <option value="south_indian">🇮🇳 South Indian Homestyle</option>
+              <option value="jain">🙏 Jain (No Root Veg, No Onion/Garlic)</option>
+              <option value="international">🌍 International / Continental</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="condition-select">Specific Health Condition (if any)</label>
+            <select id="condition-select">
+              <option value="none">None / General Preventative Health</option>
+              <option value="diabetes">Type 1 / Type 2 Diabetes & Insulin Resistance</option>
+              <option value="hypertension">Hypertension / Blood Pressure Management</option>
+              <option value="pcos">PCOS / PCOD Hormonal Balance</option>
+              <option value="thyroid">Thyroid (Hypothyroidism / Hyperthyroidism)</option>
+              <option value="fatty-liver">Fatty Liver & Lipid / Cholesterol Control</option>
+              <option value="tb">Tuberculosis (TB) Recovery & Immune Support</option>
+              <option value="custom">✦ Custom Health Condition (Enter below)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" id="custom-condition-group" style="display: none; margin-bottom: 20px;">
+          <label for="custom-condition">Enter Your Health Condition in Your Own Words</label>
+          <input type="text" id="custom-condition" placeholder="e.g. Mild acid reflux and lactose intolerance, night shift worker">
+        </div>
+
+        <label style="font-size: 13px; font-weight: 700; display: block; margin-bottom: 8px;">Dietary Style & Restrictions</label>
+        <div class="tags-select-grid">
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Vegetarian" checked>
+            <span>🥬 Vegetarian</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Jain">
+            <span>🙏 Jain</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Eggetarian">
+            <span>🥚 Eggetarian</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Non-Vegetarian">
+            <span>🍗 Non-Vegetarian</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Vegan">
+            <span>🌱 Vegan</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Gluten-Free">
+            <span>🌾 Gluten-Free</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Dairy-Free">
+            <span>🥛 Dairy-Free</span>
+          </label>
+          <label class="tag-checkbox-card">
+            <input type="checkbox" name="dietary_pref" value="Low-Sodium">
+            <span>🧂 Low Sodium</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Phase 4: Baseline Assessment Review -->
+      <div class="phase-step" id="phase-step-4">
+        <h2>Phase 4: Your Health Baseline & Rhythm</h2>
+        <p class="phase-desc">Here is your verified diagnostic calculation before saving to your permanent history.</p>
+
+        <div class="baseline-preview-card">
+          <div class="score-badge-circle" id="preview-lifestyle-score">85</div>
+          <h3 style="font-size: 18px; color: var(--primary); margin-bottom: 4px;">Lifestyle Vitality Score</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">Calibrated from your sleep, daily activity, and exercise cadence</p>
+
+          <div class="baseline-metrics-grid">
+            <div class="baseline-metric-item">
+              <small>Calculated BMI</small>
+              <strong id="preview-bmi">24.2</strong>
+              <div id="preview-bmi-category" class="badge badge-green" style="margin-top: 4px;">Healthy Weight</div>
+            </div>
+
+            <div class="baseline-metric-item">
+              <small>Daily Water Target</small>
+              <strong id="preview-water">2.8 Liters</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">~11 glasses</span>
+            </div>
+
+            <div class="baseline-metric-item">
+              <small>Health Condition</small>
+              <strong id="preview-condition-text" style="font-size: 14px;">General Health</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="stepper-nav-buttons">
+        <button type="button" class="btn btn-outline" id="prev-btn" style="display: none;">
+          ← Previous
+        </button>
+        <div></div>
+        <button type="button" class="btn btn-primary" id="next-btn">
+          Continue ↗
+        </button>
+        <button type="button" class="btn btn-primary" id="finish-btn" style="display: none;">
+          Complete Baseline & Generate Diet Plan ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/onboarding.js"></script>
+</body>
+</html>

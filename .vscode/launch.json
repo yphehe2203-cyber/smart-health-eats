@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SmartHealth Eats: Run Web Server",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run.py",
+      "console": "integratedTerminal",
+      "jinja": true,
+      "env": {
+        "FLASK_ENV": "development",
+        "PORT": "5050"
+      }
+    },
+    {
+      "name": "SmartHealth Eats: Run All Tests (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests", "-v"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

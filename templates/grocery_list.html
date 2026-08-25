@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Grocery List — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <style>
+    .grocery-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .grocery-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      transition: all 0.15s ease;
+    }
+    .grocery-item-row.completed {
+      background: #f8fafc;
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+    .grocery-check {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .grocery-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+    @media (max-width: 600px) {
+      #add-grocery-form {
+        flex-direction: column;
+      }
+      #add-grocery-form .btn {
+        width: 100%;
+      }
+      .grocery-item-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px;
+      }
+      .grocery-item-row .badge {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item active">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/dashboard" class="btn btn-outline btn-sm btn-full">← Back to Today</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Smart Grocery List</h2>
+          <p>Automatically populated from your active AI diet plan and recipes</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" id="clear-done-btn">Clear Checked Items</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="grocery-container">
+          <!-- Add Item Form -->
+          <div class="card" style="margin-bottom: 24px;">
+            <form id="add-grocery-form" style="display: flex; gap: 10px;">
+              <input type="text" id="new-item-input" placeholder="Add an ingredient (e.g. Rolled Oats, Chia Seeds, Extra Virgin Olive Oil)..." style="flex: 1; padding: 10px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;" required>
+              <button type="submit" class="btn btn-primary">+ Add Item</button>
+            </form>
+          </div>
+
+          <!-- Items List -->
+          <div id="grocery-list-items">
+            <!-- Dynamically populated or default list -->
+            <div class="grocery-item-row">
+              <label class="grocery-check">
+                <input type="checkbox">
+                <span>1/2 cup Organic Rolled Oats</span>
+              </label>
+              <span class="badge badge-teal">Produce / Grains</span>
+            </div>
+
+            <div class="grocery-item-row">
+              <label class="grocery-check">
+                <input type="checkbox">
+                <span>1 tbsp Chia Seeds</span>
+              </label>
+              <span class="badge badge-teal">Superfoods</span>
+            </div>
+
+            <div class="grocery-item-row">
+              <label class="grocery-check">
+                <input type="checkbox">
+                <span>1 cup Shelled Edamame & Broccoli</span>
+              </label>
+              <span class="badge badge-teal">Fresh Produce</span>
+            </div>
+
+            <div class="grocery-item-row">
+              <label class="grocery-check">
+                <input type="checkbox">
+                <span>Cold-Pressed Extra Virgin Olive Oil</span>
+              </label>
+              <span class="badge badge-teal">Pantry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadGroceryItems();
+      setupGroceryForm();
+    });
+
+    async function loadGroceryItems() {
+      try {
+        const data = await SmartHealth.request("/api/grocery/list");
+        if (data && data.items && data.items.length) {
+          const container = document.getElementById("grocery-list-items");
+          container.innerHTML = data.items.map(item => `
+            <div class="grocery-item-row ${item.completed ? 'completed' : ''}">
+              <label class="grocery-check">
+                <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleItem(${item.id})">
+                <span>${item.item_name}</span>
+              </label>
+              <span class="badge badge-teal">${item.category}</span>
+            </div>
+          `).join("");
+        }
+      } catch (err) {}
+    }
+
+    function setupGroceryForm() {
+      const form = document.getElementById("add-grocery-form");
+      const input = document.getElementById("new-item-input");
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = input.value.trim();
+          if (!name) return;
+          try {
+            await SmartHealth.request("/api/grocery/add", {
+              method: "POST",
+              body: { item_name: name, category: "fresh" }
+            });
+            input.value = "";
+            loadGroceryItems();
+            SmartHealth.notify("Added to grocery list!", "success");
+          } catch (err) {
+            SmartHealth.notify(err.message, "error");
+          }
+        });
+      }
+
+      const clearBtn = document.getElementById("clear-done-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", async () => {
+          await SmartHealth.request("/api/grocery/clear-completed", { method: "POST" });
+          loadGroceryItems();
+          SmartHealth.notify("Checked items cleared", "info");
+        });
+      }
+    }
+
+    async function toggleItem(id) {
+      await SmartHealth.request("/api/grocery/toggle", {
+        method: "POST",
+        body: { id }
+      });
+      loadGroceryItems();
+    }
+  </script>
+</body>
+</html>
+

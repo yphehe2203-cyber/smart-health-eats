@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start SmartHealth Eats Server",
+      "type": "shell",
+      "command": "python run.py",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Run Pytest Suite",
+      "type": "shell",
+      "command": "python -m pytest tests -v",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Install Dependencies",
+      "type": "shell",
+      "command": "pip install -r requirements.txt",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health History & Check-In Log — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/evolution.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/dashboard" class="btn btn-outline btn-sm btn-full">← Back to Today</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Health History & Diagnostic Check-In Records</h2>
+          <p>Chronological timeline of your BMI, sleep, exercise, and body transformations</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="/weekly-checkin" class="btn btn-primary btn-sm">
+            <span>+</span> Log New Check-In
+          </a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- Empty State -->
+        <div class="card" id="history-empty-state" style="display: none; text-align: center; padding: 48px 24px;">
+          <span style="font-size: 40px; margin-bottom: 12px; display: inline-block;">✦</span>
+          <h2 style="font-size: 22px; margin-bottom: 8px;">No Health Assessments Logged Yet</h2>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">Complete your first 4-phase assessment to generate your baseline history.</p>
+          <a href="/onboarding" class="btn btn-primary">Start Health Baseline ↗</a>
+        </div>
+
+        <!-- History Content -->
+        <div id="history-content-section">
+          <!-- Summary Metric Cards -->
+          <div class="health-cards-grid" style="margin-bottom: 24px;">
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">LATEST BMI</span>
+                <div class="stat-icon-wrap teal">📊</div>
+              </div>
+              <div class="stat-value" id="summary-latest-bmi">--</div>
+              <div id="summary-bmi-cat" class="badge badge-green">--</div>
+            </article>
+
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">LIFESTYLE SCORE</span>
+                <div class="stat-icon-wrap green">⌁</div>
+              </div>
+              <div class="stat-value" id="summary-latest-score">--</div>
+              <div id="summary-score-cat" class="badge badge-green">--</div>
+            </article>
+
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">NET WEIGHT CHANGE</span>
+                <div class="stat-icon-wrap blue">⚖️</div>
+              </div>
+              <div class="stat-value" id="summary-weight-delta">0.0 kg</div>
+              <div class="stat-label">since baseline</div>
+            </article>
+
+            <article class="health-stat-card">
+              <div class="stat-header">
+                <span class="stat-eyebrow">TOTAL CHECK-INS</span>
+                <div class="stat-icon-wrap orange">📈</div>
+              </div>
+              <div class="stat-value" id="summary-checkin-count">1</div>
+              <div class="stat-label">logged entries</div>
+            </article>
+          </div>
+
+          <!-- Trend Bars Card -->
+          <div class="card" style="margin-bottom: 24px;">
+            <h3 class="card-title">Lifestyle Score Momentum Over Time</h3>
+            <p class="card-subtitle">Tracking your daily habit consistency and vitality progression</p>
+            <div id="lifestyle-trend-bars">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- History Table Card -->
+          <div class="card">
+            <h3 class="card-title">Complete Check-In Log</h3>
+            <p class="card-subtitle">Every assessment and weekly body check-in stored securely</p>
+            
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Weight</th>
+                    <th>BMI & Category</th>
+                    <th>Lifestyle Score</th>
+                    <th>Sleep</th>
+                    <th>Exercise</th>
+                    <th>Symptoms / Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/health_history.js"></script>
+</body>
+</html>
+

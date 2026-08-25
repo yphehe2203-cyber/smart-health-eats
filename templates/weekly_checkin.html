@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Check-In & Body Evolution — SmartHealth Eats</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/evolution.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/dashboard" class="sidebar-brand">
+        <span class="brand-badge">◒</span>
+        <span>SmartHealth</span>
+      </a>
+      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Today</span>
+        </a>
+        <a href="/ai-nutritionist" class="nav-item">
+          <span class="nav-icon">🤖</span>
+          <span>AI Nutritionist</span>
+          <span class="nav-badge-ai">AI DIET</span>
+        </a>
+        <a href="/weekly-checkin" class="nav-item active">
+          <span class="nav-icon">📈</span>
+          <span>Weekly Check-In</span>
+        </a>
+        <a href="/health-history" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Health History</span>
+        </a>
+        <a href="/meal-planner" class="nav-item">
+          <span class="nav-icon">🍽️</span>
+          <span>Meal Planner</span>
+        </a>
+        <a href="/recipe-studio" class="nav-item">
+          <span class="nav-icon">👨‍🍳</span>
+          <span>Recipe Studio</span>
+        </a>
+        <a href="/grocery-list" class="nav-item">
+          <span class="nav-icon">🛒</span>
+          <span>Grocery List</span>
+        </a>
+        <a href="/weekly-summary" class="nav-item">
+          <span class="nav-icon">◒</span>
+          <span>Insights</span>
+        </a>
+        <a href="/profile" class="nav-item">
+          <span class="nav-icon">👤</span>
+          <span>Profile Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="/dashboard" class="btn btn-outline btn-sm btn-full">← Back to Today</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2>Weekly Body Check-In & Transformation Tracker</h2>
+          <p>Log your weekly physical changes and see how your body responded to your diet plan</p>
+        </div>
+        <div class="topbar-actions">
+          <a href="/health-history" class="btn btn-outline btn-sm">Full History ↗</a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <div class="evolution-layout">
+          <!-- Left: Weekly Check-In Form -->
+          <section class="checkin-card">
+            <div class="checkin-header">
+              <span class="badge badge-teal" style="margin-bottom: 6px;">WEEKLY CHECK-IN</span>
+              <h2>Log This Week's Body Changes</h2>
+              <p>Enter your updated body weight and rhythm to measure progress since your diet plan was assigned.</p>
+            </div>
+
+            <form id="weekly-checkin-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkin-weight">New Body Weight (kg)</label>
+                  <input type="number" id="checkin-weight" step="0.1" min="20" max="300" placeholder="e.g. 72.5" required>
+                </div>
+                <div class="form-group">
+                  <label for="checkin-sleep">Nightly Sleep (hours)</label>
+                  <input type="number" id="checkin-sleep" step="0.5" min="0" max="24" value="7.5" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkin-exercise">Daily Exercise (minutes)</label>
+                  <input type="number" id="checkin-exercise" min="0" max="600" value="45" required>
+                </div>
+                <div class="form-group">
+                  <label for="checkin-activity">Current Activity Level</label>
+                  <select id="checkin-activity">
+                    <option value="sedentary">Sedentary</option>
+                    <option value="light">Lightly Active</option>
+                    <option value="moderate" selected>Moderately Active</option>
+                    <option value="active">Very Active</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Energy Level This Week</label>
+                <div class="slider-container">
+                  <input type="range" id="energy_level" min="1" max="10" value="8">
+                  <span class="slider-val-badge" id="energy-val-badge">8/10</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="checkin-symptoms">Physical Symptoms / Sensations (if any)</label>
+                <textarea id="checkin-symptoms" rows="2" placeholder="e.g. Digestion feels lighter, no afternoon brain fog, less bloating..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="checkin-notes">General Habits / Diet Adherence Notes</label>
+                <textarea id="checkin-notes" rows="2" placeholder="e.g. Followed the prescribed high protein breakfast 6 out of 7 days."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full btn-lg" id="checkin-submit-btn">
+                Submit Weekly Check-In ↗
+              </button>
+            </form>
+          </section>
+
+          <!-- Right: Body Transformation Results Card -->
+          <section class="transformation-card" id="transformation-results-panel">
+            <div class="transformation-header">
+              <div>
+                <span class="badge badge-green" style="margin-bottom: 6px;">TRANSFORMATION READOUT</span>
+                <h2>Body Changes After Diet Plan</h2>
+                <p style="font-size: 13px; color: var(--text-muted);">Comparing your baseline metrics against your current check-in</p>
+              </div>
+            </div>
+
+            <!-- Deltas Metric Row -->
+            <div class="delta-metrics-row">
+              <div class="delta-box" id="weight-delta-box">
+                <div class="delta-label">WEIGHT CHANGE</div>
+                <div class="delta-val" id="delta-weight-display">-- kg</div>
+                <div class="delta-sub">vs. Day 1 Baseline</div>
+              </div>
+
+              <div class="delta-box" id="bmi-delta-box">
+                <div class="delta-label">BMI DELTA</div>
+                <div class="delta-val blue" id="delta-bmi-display">-- pts</div>
+                <div class="delta-sub">WHO body index shift</div>
+              </div>
+
+              <div class="delta-box neutral" id="score-delta-box">
+                <div class="delta-label">LIFESTYLE SCORE</div>
+                <div class="delta-val purple" id="delta-score-display">-- pts</div>
+                <div class="delta-sub">Momentum rating</div>
+              </div>
+            </div>
+
+            <!-- Narrative Timeline -->
+            <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 10px;">
+              Physiological Progress Highlights
+            </h3>
+            <div class="evolution-narrative-list" id="evolution-narrative-container">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- AI Calibration Box -->
+            <div class="ai-calibration-card">
+              <h4><span>✦</span> AI Diet Plan Calibration for Next Week</h4>
+              <div id="ai-calibration-container">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Baseline vs Latest Comparison Table -->
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Day 1 Baseline</th>
+                    <th>Latest Check-In</th>
+                    <th>Net Evolution</th>
+                  </tr>
+                </thead>
+                <tbody id="comparison-table-body">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/weekly_checkin.js"></script>
+</body>
+</html>
+
