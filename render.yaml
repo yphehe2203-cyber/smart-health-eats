@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: smart-health-eats
+    name: wellplate
     env: python
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn backend.app:app

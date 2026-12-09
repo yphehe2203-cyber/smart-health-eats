@@ -1,4 +1,3 @@
-import pytest
 from backend.evolution_engine import process_weekly_checkin
 
 def test_weekly_checkin_delta_loss():

@@ -16,6 +16,6 @@ if __name__ == "__main__":
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         if s.connect_ex(('127.0.0.1', port)) == 0:
             port = find_free_port(5050)
-    print(f"Starting SmartHealth Eats on http://127.0.0.1:{port} ...")
+    print(f"Starting WellPlate on http://127.0.0.1:{port} ...")
     app.run(host="0.0.0.0", port=port, debug=False)
 

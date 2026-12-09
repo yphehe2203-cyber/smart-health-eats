@@ -2,7 +2,6 @@ import pytest
 from backend.health_engine import (
     calculate_bmi,
     get_bmi_category,
-    get_ideal_weight_range,
     calculate_lifestyle_score,
     get_lifestyle_category,
     process_health_assessment

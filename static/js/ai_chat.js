@@ -26,7 +26,9 @@ async function setupUserMini() {
         avatarEl.textContent = initials || "U";
       }
     }
-  } catch (err) {}
+  } catch (err) {
+    appendMessage("assistant", "👋 **Please sign in first** to unlock personalized AI Nutritionist chat and save your diet plans: <a href=\"/login\" style=\"color: var(--primary); font-weight: 700; text-decoration: underline;\">Sign In or Create Free Account ↗</a>");
+  }
 
   const logoutBtn = document.getElementById("sidebar-logout-btn");
   if (logoutBtn) {
@@ -82,8 +84,14 @@ function setupChat() {
       }
     } catch (err) {
       removeTypingIndicator(typingId);
-      appendMessage("assistant", "I had trouble generating your response. Please verify your connection or try again.");
-      SmartHealth.notify(err.message || "Chat request failed", "error");
+      const errMsg = (err && err.message) ? err.message : "";
+      if (errMsg.toLowerCase().includes("authentication required") || errMsg.includes("401")) {
+        appendMessage("assistant", "🔒 **Sign-in required:** Please <a href=\"/login\" style=\"color: var(--primary); font-weight: 700; text-decoration: underline;\">Sign In or Create a Free Account ↗</a> to chat with the WellPlate AI Nutritionist and save your personalized diet plans.");
+        SmartHealth.notify("Please sign in to use the AI Nutritionist", "warning");
+      } else {
+        appendMessage("assistant", "I had trouble generating your response. Please verify your connection or try again.");
+        SmartHealth.notify(errMsg || "Chat request failed", "error");
+      }
     }
   });
 }
@@ -256,18 +264,21 @@ function formatMarkdown(text) {
   let html = text;
   
   // Headers
-  html = html.replace(/^### (.*$)/gim, '<h3 style="margin: 10px 0 6px 0; font-size: 1.15rem; font-weight: 700; color: #0d9488;">$1</h3>');
-  html = html.replace(/^#### (.*$)/gim, '<h4 style="margin: 10px 0 4px 0; font-size: 1.02rem; font-weight: 600; color: inherit;">$1</h4>');
+  html = html.replace(/^### (.*$)/gim, '<h3 style="margin: 12px 0 6px 0; font-size: 1.15rem; font-weight: 800; color: var(--primary);">$1</h3>');
+  html = html.replace(/^#### (.*$)/gim, '<h4 style="margin: 12px 0 4px 0; font-size: 1.02rem; font-weight: 700; color: var(--text-main);">$1</h4>');
   
+  // Links [Title](URL)
+  html = html.replace(/\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600; text-decoration: underline;">$1 ↗</a>');
+
   // Bold & Italic
   html = html.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*(.*?)\*/g, "<em>$1</em>");
   
   // Bullet points • or - or *
-  html = html.replace(/^[•\-\*] (.*$)/gim, '<li style="margin-left: 18px; list-style-type: disc; margin-bottom: 3px;">$1</li>');
+  html = html.replace(/^[•\-\*] (.*$)/gim, '<li style="margin-left: 18px; list-style-type: disc; margin-bottom: 4px;">$1</li>');
   
   // Numbered list items 1. 2. 3.
-  html = html.replace(/^(\d+)\.\s+(.*$)/gim, '<li style="margin-left: 18px; list-style-type: none; margin-bottom: 4px;"><strong style="color: #0d9488;">$1.</strong> $2</li>');
+  html = html.replace(/^(\d+)\.\s+(.*$)/gim, '<li style="margin-left: 18px; list-style-type: none; margin-bottom: 5px;"><strong style="color: var(--primary);">$1.</strong> $2</li>');
   
   // Paragraphs & Line Breaks
   html = html.replace(/\n\n/g, "<div style='height: 8px;'></div>");

@@ -2,7 +2,6 @@
 Evolution Engine: Weekly Health Check-in, Body Transformation Tracking,
 and Delta Progression Analytics after Following Diet Plans.
 """
-import math
 from backend.health_engine import calculate_bmi, get_bmi_category, calculate_lifestyle_score, get_lifestyle_category
 
 def process_weekly_checkin(current_data, previous_record=None, baseline_record=None):
@@ -17,7 +16,6 @@ def process_weekly_checkin(current_data, previous_record=None, baseline_record=N
     activity = str(current_data.get("activity_level", "moderate"))
     energy_level = int(current_data.get("energy_level", 7))
     symptoms = str(current_data.get("symptoms", "")).strip()
-    notes = str(current_data.get("notes", "")).strip()
 
     # Calculate new vital metrics
     bmi = calculate_bmi(weight, height)

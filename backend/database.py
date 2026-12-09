@@ -1,6 +1,5 @@
 import sqlite3
 import os
-import json
 from pathlib import Path
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "smart_health_eats.db"

@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 from backend.ai_diet_engine import AIDietEngine
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def test_casual_recipe_request_khichdi(engine, sample_user):
     assert "Ingredients:" in res["reply"]
     assert "Cooking Instructions:" in res["reply"]
     assert "Approximate Nutrition" in res["reply"]
-    assert "Smart Health & Eats Tip:" in res["reply"]
+    assert "WellPlate Health Tip:" in res["reply"]
 
 def test_conversational_recipe_request(engine, sample_user):
     """Scenario 2: 'How do I make khichdi?' -> directly yields recipe."""

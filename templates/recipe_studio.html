@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Recipe Studio — SmartHealth Eats</title>
+  <title>Smart Recipe Studio — WellPlate</title>
+  <link rel="icon" type="image/png" href="/static/images/logo.png">
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="stylesheet" href="/static/css/dashboard.css">
   <style>
@@ -52,10 +53,56 @@
       background: #f8fafc;
       color: var(--text-main);
     }
-    .recipe-pill.cals { background: #ccfbf1; color: #0f766e; font-weight: 800; }
-    .recipe-pill.p { background: #dcfce7; color: #15803d; }
+    .recipe-pill.cals { background: #dcfce7; color: #155e39; font-weight: 800; }
+    .recipe-pill.p { background: #ecfdf5; color: #15803d; }
     .recipe-pill.c { background: #e0f2fe; color: #0369a1; }
     .recipe-pill.f { background: #fef3c7; color: #b45309; }
+
+    .category-tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .cat-tab-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .cat-tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdf4;
+    }
+    .cat-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(21, 94, 57, 0.22);
+    }
+    .serving-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .serving-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
 
     /* Recipe Modal */
     .recipe-modal-overlay {
@@ -75,9 +122,9 @@
     .recipe-modal-card {
       background: #ffffff;
       border-radius: var(--radius-lg);
-      max-width: 620px;
+      max-width: 650px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
       padding: 32px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
@@ -102,10 +149,10 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <a href="/dashboard" class="sidebar-brand">
-        <span class="brand-badge">◒</span>
-        <span>SmartHealth</span>
+        <img src="/static/images/logo.png" alt="WellPlate" class="brand-logo-img">
+        <span>WellPlate</span>
       </a>
-      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+      <p class="sidebar-kicker">EAT SMART. LIVE WELL.</p>
 
       <nav class="sidebar-nav">
         <a href="/dashboard" class="nav-item">
@@ -157,9 +204,10 @@
       <header class="topbar">
         <div class="topbar-title">
           <h2>Smart Recipe Studio</h2>
-          <p>Authentic, healthy Indian & Gujarati home recipes with balanced macronutrients</p>
+          <p>All types of authentic Gujarati Farsan, Thali, Shaak, Street Food, Mithai & healthy Indian home recipes</p>
         </div>
         <div class="topbar-actions">
+          <span class="badge badge-green" id="recipes-count-badge" style="padding: 8px 14px; font-weight: 700;">Loading dishes...</span>
           <a href="/ai-nutritionist" class="btn btn-primary btn-sm">✦ Create Custom Dish with AI</a>
         </div>
       </header>
@@ -168,161 +216,70 @@
         <!-- Search & Filter Bar -->
         <div class="card" style="margin-bottom: 24px;">
           <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-            <input type="text" id="recipe-search-input" placeholder="Search by dish or ingredient (e.g. khichdi, thepla, poha, chilla, paneer, chaas)..." style="flex: 1; padding: 10px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;">
+            <input type="text" id="recipe-search-input" placeholder="Search any Gujarati or Indian dish or ingredient (e.g. khaman, undhiyu, thepla, handvo, dal dhokli, sukhdi, dudhi, besan)..." style="flex: 1; padding: 10px 16px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;">
             <select id="diet-filter-select" style="padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: var(--radius-md); outline: none;">
-              <option value="all">All Regional Indian Dishes</option>
-              <option value="gujarati">Gujarati & Western</option>
+              <option value="all">All Dishes</option>
+              <option value="gujarati">All Gujarati Dishes</option>
+              <option value="farsan">Gujarati Farsan &amp; Nashta</option>
+              <option value="thali">Gujarati Thali, Dal &amp; Khichdi</option>
+              <option value="shaak">Gujarati Shaak / Sabzi</option>
+              <option value="street-food">Gujarati Street Food</option>
+              <option value="sweet">Gujarati Sweets (Mithai)</option>
+              <option value="drink">Drinks &amp; Sides (Chaas, Sambharo)</option>
               <option value="breakfast">Breakfast</option>
               <option value="lunch">Lunch</option>
               <option value="dinner">Dinner</option>
               <option value="snack">Snacks</option>
               <option value="high-protein">High Protein</option>
+              <option value="light">Light &amp; Gut-Friendly</option>
             </select>
+          </div>
+
+          <div class="category-tabs-bar" id="category-tabs">
+            <button type="button" class="cat-tab-btn active" data-cat="all">🍽️ All Dishes</button>
+            <button type="button" class="cat-tab-btn" data-cat="gujarati">🌿 All Gujarati</button>
+            <button type="button" class="cat-tab-btn" data-cat="farsan">🥟 Farsan &amp; Nashta</button>
+            <button type="button" class="cat-tab-btn" data-cat="thali">🍲 Thali, Dal &amp; Khichdi</button>
+            <button type="button" class="cat-tab-btn" data-cat="shaak">🥘 Shaak / Sabzi</button>
+            <button type="button" class="cat-tab-btn" data-cat="street-food">🥙 Street Food</button>
+            <button type="button" class="cat-tab-btn" data-cat="sweet">🍮 Mithai (Sweets)</button>
+            <button type="button" class="cat-tab-btn" data-cat="drink">🥛 Chaas &amp; Sides</button>
+            <button type="button" class="cat-tab-btn" data-cat="high-protein">💪 High Protein</button>
           </div>
         </div>
 
         <!-- Recipe Cards Grid -->
         <div class="meals-grid" id="recipes-grid">
-          <!-- 1. Vegetable Khichdi -->
-          <article class="recipe-card-rich" data-category="gujarati dinner lunch" data-dish="khichdi">
-            <div class="recipe-card-header">
-              <span class="badge badge-teal">GUJARATI COMFORT</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 15 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Moong Dal Vegetable Khichdi</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Equal ratio split yellow moong dal and rice with carrots, peas, and a gentle cumin-hing tadka.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">380 kcal</span>
-                <span class="recipe-pill p">16g Protein</span>
-                <span class="recipe-pill c">58g Carbs</span>
-                <span class="recipe-pill f">8g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('khichdi')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
-
-          <!-- 2. Methi Thepla -->
-          <article class="recipe-card-rich" data-category="gujarati breakfast snack" data-dish="thepla">
-            <div class="recipe-card-header">
-              <span class="badge badge-green">HIGH FIBER</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 10 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Soft Low-Oil Methi Thepla</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Whole wheat and besan flatbread kneaded with fresh fenugreek leaves, ajwain, and homemade curd.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">290 kcal</span>
-                <span class="recipe-pill p">10g Protein</span>
-                <span class="recipe-pill c">42g Carbs</span>
-                <span class="recipe-pill f">7g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('thepla')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
-
-          <!-- 3. Vegetable Poha -->
-          <article class="recipe-card-rich" data-category="breakfast gujarati" data-dish="poha">
-            <div class="recipe-card-header">
-              <span class="badge badge-yellow">TRADITIONAL BREAKFAST</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 10 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">High-Fiber Vegetable Poha</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Flattened rice tossed with roasted peanuts, curry leaves, carrots, green peas, and fresh lemon.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">320 kcal</span>
-                <span class="recipe-pill p">9g Protein</span>
-                <span class="recipe-pill c">48g Carbs</span>
-                <span class="recipe-pill f">10g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('poha')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
-
-          <!-- 4. Moong Dal / Besan Chilla -->
-          <article class="recipe-card-rich" data-category="breakfast snack high-protein" data-dish="chilla">
-            <div class="recipe-card-header">
-              <span class="badge badge-blue">HIGH PROTEIN VEG</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 10 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Crispy Moong Dal / Besan Chilla</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Savory lentil crepe stuffed with grated paneer and herbs, served with mint chutney.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">340 kcal</span>
-                <span class="recipe-pill p">22g Protein</span>
-                <span class="recipe-pill c">34g Carbs</span>
-                <span class="recipe-pill f">12g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('chilla')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
-
-          <!-- 5. Paneer Pulao -->
-          <article class="recipe-card-rich" data-category="lunch dinner high-protein" data-dish="pulao">
-            <div class="recipe-card-header">
-              <span class="badge badge-teal">COMPLETE PROTEIN</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 15 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">High-Protein Paneer Vegetable Pulao</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Aromatic Basmati rice tossed with paneer cubes, whole spices, green peas, and cooling raita.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">460 kcal</span>
-                <span class="recipe-pill p">24g Protein</span>
-                <span class="recipe-pill c">52g Carbs</span>
-                <span class="recipe-pill f">16g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('pulao')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
-
-          <!-- 6. Gujarati Kadhi -->
-          <article class="recipe-card-rich" data-category="gujarati dinner lunch" data-dish="kadhi">
-            <div class="recipe-card-header">
-              <span class="badge badge-green">PROBIOTIC GUT HEALTH</span>
-              <span style="font-size: 12px; color: var(--text-muted);">⏱ 12 mins cook</span>
-            </div>
-            <div class="recipe-card-body">
-              <div>
-                <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">Gut-Soothing Gujarati Kadhi</h4>
-                <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fresh curd whisked with besan, tempered with methi seeds, curry leaves, hing, and ginger.</p>
-              </div>
-              <div class="recipe-macro-row">
-                <span class="recipe-pill cals">140 kcal</span>
-                <span class="recipe-pill p">6g Protein</span>
-                <span class="recipe-pill c">12g Carbs</span>
-                <span class="recipe-pill f">6g Fat</span>
-              </div>
-              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('kadhi')">👨‍🍳 View Recipe & Cooking Steps</button>
-            </div>
-          </article>
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--text-muted);">
+            Loading authentic Gujarati &amp; Indian recipes...
+          </div>
         </div>
       </div>
     </main>
   </div>
 
   <!-- Interactive Recipe Modal -->
-  <div class="recipe-modal-overlay" id="recipe-modal">
+  <div class="recipe-modal-overlay" id="recipe-modal" onclick="if(event.target===this) closeRecipeModal()">
     <div class="recipe-modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
         <div>
-          <span class="badge badge-teal" style="margin-bottom: 6px;">HOMESTYLE RECIPE</span>
+          <span class="badge badge-teal" id="modal-recipe-badge" style="margin-bottom: 6px;">HOMESTYLE RECIPE</span>
           <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main);" id="modal-recipe-title">Nutritious Recipe</h2>
           <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;" id="modal-recipe-meta">⏱ Prep: 10 mins | Cook: 15 mins</div>
         </div>
         <button class="btn btn-outline btn-sm" onclick="closeRecipeModal()" style="padding: 4px 10px; font-size: 16px;">✕</button>
+      </div>
+
+      <!-- Modal Macros + Serving Size Selector -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">
+        <div class="recipe-macro-row" style="margin-top: 0; padding-top: 0; border-top: none;" id="modal-macros-row"></div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="font-size: 12px; font-weight: 700; color: var(--text-muted);">Servings:</span>
+          <button type="button" class="serving-btn" data-srv="1" onclick="changeModalServings(1)">1</button>
+          <button type="button" class="serving-btn active" data-srv="2" onclick="changeModalServings(2)">2</button>
+          <button type="button" class="serving-btn" data-srv="4" onclick="changeModalServings(4)">4</button>
+          <button type="button" class="serving-btn" data-srv="6" onclick="changeModalServings(6)">6</button>
+        </div>
       </div>
 
       <div style="margin-bottom: 20px;">
@@ -331,14 +288,19 @@
         </ul>
       </div>
 
+      <div id="modal-prep-wrap" style="margin-bottom: 16px; display: none;">
+        <h4 style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">🔪 Preparation:</h4>
+        <p id="modal-prep-text" style="font-size: 13px; line-height: 1.6; color: var(--text-muted);"></p>
+      </div>
+
       <div style="margin-bottom: 20px;">
-        <h4 style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">👨‍🍳 Preparation Steps:</h4>
+        <h4 style="font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 8px;">👨‍🍳 Cooking Instructions:</h4>
         <ol id="modal-steps-list" style="padding-left: 20px; font-size: 13px; line-height: 1.8; color: var(--text-main);">
         </ol>
       </div>
 
       <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: var(--radius-md); padding: 14px; margin-bottom: 20px;">
-        <strong style="color: #15803d; font-size: 13px; display: block; margin-bottom: 4px;">💡 Dietitian Nutrition Tip:</strong>
+        <strong style="color: #15803d; font-size: 13px; display: block; margin-bottom: 4px;">💡 WellPlate Dietitian Tip:</strong>
         <p style="font-size: 13px; color: #166534; line-height: 1.6;" id="modal-dietitian-tip"></p>
       </div>
 
@@ -351,43 +313,176 @@
 
   <script src="/static/js/api.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
+    let allRecipes = [];
+    let activeDishKey = null;
+
+    function getBadgeClass(cat) {
+      const c = (cat || "").toLowerCase();
+      if (c.includes("sweet")) return "badge-yellow";
+      if (c.includes("high-protein")) return "badge-blue";
+      if (c.includes("farsan") || c.includes("light")) return "badge-green";
+      return "badge-teal";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRecipesGrid(list) {
+      const grid = document.getElementById("recipes-grid");
+      const badge = document.getElementById("recipes-count-badge");
+      if (badge) {
+        const gujCount = allRecipes.filter(r => (r.category || "").includes("gujarati")).length;
+        badge.textContent = `Showing ${list.length} of ${allRecipes.length} Recipes (${gujCount} Gujarati)`;
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 48px; background: #fff; border: 1px dashed var(--border-color); border-radius: var(--radius-lg);">
+            <h4 style="margin-bottom: 8px; color: var(--text-main);">No matching dish found in local catalog</h4>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Ask our Live Web-Search AI Nutritionist to generate any custom recipe instantly!</p>
+            <a href="/ai-nutritionist" class="btn btn-primary btn-sm">Ask AI Nutritionist ↗</a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(r => `
+        <article class="recipe-card-rich" data-category="${escapeHtml(r.category)}" data-dish="${escapeHtml(r.dish_key)}">
+          <div class="recipe-card-header">
+            <span class="badge ${getBadgeClass(r.category)}">${escapeHtml(r.badge)}</span>
+            <span style="font-size: 12px; color: var(--text-muted);">⏱ ${escapeHtml(r.cook_time)} cook</span>
+          </div>
+          <div class="recipe-card-body">
+            <div>
+              <h4 style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">${escapeHtml(r.name)}</h4>
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">${escapeHtml(r.description)}</p>
+            </div>
+            <div>
+              <div class="recipe-macro-row">
+                <span class="recipe-pill cals">${r.calories} kcal</span>
+                <span class="recipe-pill p">${r.protein_g}g Protein</span>
+                <span class="recipe-pill c">${r.carbs_g}g Carbs</span>
+                <span class="recipe-pill f">${r.fats_g}g Fat</span>
+              </div>
+              <button class="btn btn-outline btn-sm btn-full" style="margin-top: 14px;" onclick="viewRecipe('${escapeHtml(r.dish_key)}')">👨‍🍳 View Recipe &amp; Cooking Steps</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function applyRecipeFilters() {
       const searchInput = document.getElementById("recipe-search-input");
       const filterSelect = document.getElementById("diet-filter-select");
-      const cards = document.querySelectorAll(".recipe-card-rich");
+      const query = (searchInput.value || "").toLowerCase().trim();
+      const cat = (filterSelect.value || "all").toLowerCase();
 
-      const filterRecipes = () => {
-        const query = (searchInput.value || "").toLowerCase().trim();
-        const cat = filterSelect.value.toLowerCase();
+      const filtered = allRecipes.filter(r => {
+        const searchable = `${r.name} ${r.badge} ${r.description} ${r.category} ${r.ingredients_text || ""}`.toLowerCase();
+        const matchQuery = !query || searchable.includes(query);
+        const cardCat = (r.category || "").toLowerCase();
+        let matchCat = true;
+        if (cat === "drink") {
+          matchCat = cardCat.includes("drink") || cardCat.includes("side");
+        } else if (cat !== "all") {
+          matchCat = cardCat.includes(cat);
+        }
+        return matchQuery && matchCat;
+      });
 
-        cards.forEach(card => {
-          const text = card.textContent.toLowerCase();
-          const cardCat = (card.dataset.category || "").toLowerCase();
-          const matchQuery = !query || text.includes(query);
-          const matchCat = cat === "all" || cardCat.includes(cat);
+      renderRecipesGrid(filtered);
+    }
 
-          card.style.display = (matchQuery && matchCat) ? "flex" : "none";
+    document.addEventListener("DOMContentLoaded", async () => {
+      const searchInput = document.getElementById("recipe-search-input");
+      const filterSelect = document.getElementById("diet-filter-select");
+      const catButtons = document.querySelectorAll(".cat-tab-btn");
+
+      try {
+        const res = await SmartHealth.request("/api/meals/recipes");
+        allRecipes = res.recipes || [];
+        // Sort Gujarati recipes first so users immediately see the Gujarati collection
+        allRecipes.sort((a, b) => {
+          const aGuj = (a.category || "").includes("gujarati") ? 0 : 1;
+          const bGuj = (b.category || "").includes("gujarati") ? 0 : 1;
+          return aGuj - bGuj;
         });
-      };
+        renderRecipesGrid(allRecipes);
+      } catch (err) {
+        SmartHealth.notify("Failed to load recipe catalog.", "error");
+      }
 
-      if (searchInput) searchInput.addEventListener("input", filterRecipes);
-      if (filterSelect) filterSelect.addEventListener("change", filterRecipes);
+      if (searchInput) searchInput.addEventListener("input", applyRecipeFilters);
+      if (filterSelect) {
+        filterSelect.addEventListener("change", () => {
+          const val = filterSelect.value;
+          catButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.cat === val));
+          applyRecipeFilters();
+        });
+      }
+
+      catButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.cat;
+          catButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (filterSelect) filterSelect.value = val;
+          applyRecipeFilters();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeRecipeModal();
+      });
     });
 
-    async function viewRecipe(dishName) {
+    async function viewRecipe(dishName, servings = null) {
+      activeDishKey = dishName;
       try {
-        const res = await SmartHealth.request(`/api/meals/recipe?dish=${encodeURIComponent(dishName)}`);
+        const url = servings
+          ? `/api/meals/recipe?dish=${encodeURIComponent(dishName)}&servings=${servings}`
+          : `/api/meals/recipe?dish=${encodeURIComponent(dishName)}`;
+        const res = await SmartHealth.request(url);
         const rec = res.recipe;
         if (!rec) return;
 
+        const srv = rec.servings || rec.base_servings || 2;
+        document.querySelectorAll(".serving-btn").forEach(btn => {
+          btn.classList.toggle("active", parseInt(btn.dataset.srv, 10) === srv);
+        });
+
+        document.getElementById("modal-recipe-badge").textContent = rec.badge || "HOMESTYLE RECIPE";
         document.getElementById("modal-recipe-title").textContent = rec.name;
-        document.getElementById("modal-recipe-meta").textContent = `⏱ Prep: ${rec.prep_time} | Cook: ${rec.cook_time} | Servings: ${rec.servings}`;
-        
+        document.getElementById("modal-recipe-meta").textContent = `⏱ Prep: ${rec.prep_time} | Cook: ${rec.cook_time} | Servings: ${srv} people`;
+
+        const macroRow = document.getElementById("modal-macros-row");
+        macroRow.innerHTML = `
+          <span class="recipe-pill cals">${rec.calories} kcal / serving</span>
+          <span class="recipe-pill p">${rec.protein_g}g Protein</span>
+          <span class="recipe-pill c">${rec.carbs_g}g Carbs</span>
+          <span class="recipe-pill f">${rec.fats_g}g Fat</span>
+          <span class="recipe-pill">${rec.fiber_g || 4}g Fiber</span>
+        `;
+
         const ingEl = document.getElementById("modal-ingredients-list");
-        ingEl.innerHTML = (rec.ingredients || []).map(i => `<li>${i}</li>`).join("");
+        ingEl.innerHTML = (rec.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join("");
+
+        const prepWrap = document.getElementById("modal-prep-wrap");
+        const prepText = document.getElementById("modal-prep-text");
+        if (rec.prep_instructions) {
+          prepText.textContent = rec.prep_instructions;
+          prepWrap.style.display = "block";
+        } else {
+          prepWrap.style.display = "none";
+        }
 
         const stepsEl = document.getElementById("modal-steps-list");
-        stepsEl.innerHTML = (rec.steps || []).map(s => `<li>${s}</li>`).join("");
+        stepsEl.innerHTML = (rec.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join("");
 
         const tipEl = document.getElementById("modal-dietitian-tip");
         tipEl.textContent = rec.dietitian_tip || "Using whole spices and minimal oil ensures rich bioavailability.";
@@ -395,6 +490,12 @@
         document.getElementById("recipe-modal").classList.add("active");
       } catch (err) {
         SmartHealth.notify("Could not fetch recipe details.", "error");
+      }
+    }
+
+    function changeModalServings(srv) {
+      if (activeDishKey) {
+        viewRecipe(activeDishKey, srv);
       }
     }
 

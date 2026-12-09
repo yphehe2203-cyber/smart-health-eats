@@ -1,3 +1,4 @@
 """
-SmartHealth Eats Backend Package
+WellPlate Backend Package
 """
+

@@ -1,7 +1,6 @@
 """
 Health Engine: Diagnostic BMI, Lifestyle Scoring, and Clinical Health Analysis
 """
-import math
 
 def calculate_bmi(weight_kg, height_cm):
     """Calculate Body Mass Index (BMI = kg / m^2)"""

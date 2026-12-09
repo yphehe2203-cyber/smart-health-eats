@@ -4,13 +4,15 @@ Personalized Macro Calculation, Multi-Day Variety, Recipe Generation, and Natura
 """
 import os
 import json
-import math
 import urllib.request
 import urllib.error
+from backend.web_search_engine import WebSearchEngine
+from backend.gujarati_recipes import get_gujarati_recipes
 
 class AIDietEngine:
     def __init__(self, api_key=None):
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        self.web_search_engine = WebSearchEngine()
 
     def calculate_exact_nutrition_targets(self, user_stats):
         """
@@ -868,7 +870,7 @@ class AIDietEngine:
         Comprehensive database of healthy Indian and global homestyle recipes
         with base quantities, prep/cook times, steps, and approximate nutrition.
         """
-        return {
+        core_recipes = {
             "khichdi": {
                 "name": "Nutritious Moong Dal Vegetable Khichdi",
                 "dish_key": "khichdi",
@@ -1240,7 +1242,63 @@ class AIDietEngine:
             }
         }
 
-    def get_recipe_for_dish(self, dish_query):
+        core_meta = {
+            "khichdi": ("gujarati", "gujarati thali dinner lunch light", "GUJARATI COMFORT", "Equal ratio split yellow moong dal and rice with carrots, peas, and a gentle cumin-hing tadka."),
+            "thepla": ("gujarati", "gujarati farsan breakfast snack", "HIGH FIBER", "Whole wheat and besan flatbread kneaded with fresh fenugreek leaves, ajwain, and homemade curd."),
+            "poha": ("gujarati", "gujarati breakfast snack", "TRADITIONAL BREAKFAST", "Flattened rice tossed with roasted peanuts, curry leaves, carrots, green peas, and fresh lemon."),
+            "kadhi": ("gujarati", "gujarati thali dinner lunch light", "PROBIOTIC GUT HEALTH", "Fresh curd whisked with besan, tempered with methi seeds, curry leaves, hing, and ginger."),
+            "chilla": ("indian", "indian breakfast snack high-protein", "HIGH PROTEIN VEG", "Savory lentil crepe stuffed with grated paneer and herbs, served with mint chutney."),
+            "pulao": ("indian", "indian lunch dinner high-protein", "COMPLETE PROTEIN", "Aromatic Basmati rice tossed with paneer cubes, whole spices, green peas, and cooling raita."),
+            "dal_rice": ("indian", "indian lunch dinner", "EVERYDAY COMFORT", "Piping hot yellow moong dal tempered with cumin and tomato served over steamed rice."),
+            "rajma_rice": ("indian", "indian lunch high-protein", "NORTH INDIAN CLASSIC", "High-fiber red kidney beans simmered in onion-tomato masala with steamed jeera rice."),
+            "chole": ("indian", "indian lunch dinner high-protein", "LOW-GI PROTEIN", "Spiced Amritsari chickpeas cooked in tangy tomato-ginger gravy with whole wheat phulkas."),
+            "upma": ("indian", "indian breakfast", "LIGHT BREAKFAST", "Roasted semolina cooked with colorful vegetables, curry leaves, and crunchy peanuts."),
+            "idli": ("indian", "indian breakfast light", "FERMENTED PROBIOTIC", "Steamed fermented rice-urad cakes paired with high-fiber vegetable sambar."),
+            "paneer": ("indian", "indian lunch dinner high-protein", "CASEIN PROTEIN", "Fresh paneer bhurji or palak paneer cooked with aromatic spices and soft phulkas."),
+            "oats": ("global", "indian breakfast light", "BETA-GLUCAN BOWL", "Rolled oats simmered with crunchy Indian vegetables, cumin, and lemon."),
+            "pasta": ("global", "global lunch dinner", "WHOLE GRAIN", "Whole wheat pasta tossed with broccoli, peppers, garlic, and fresh tomato herb sauce."),
+            "aloo_rice": ("indian", "indian lunch dinner", "HOMESTYLE ONE-POT", "Fragrant basmati rice cooked with cubed potatoes, green peas, and mild spices.")
+        }
+        for key, (cuisine, cat, badge, desc) in core_meta.items():
+            if key in core_recipes:
+                core_recipes[key].setdefault("cuisine", cuisine)
+                core_recipes[key].setdefault("category", cat)
+                core_recipes[key].setdefault("badge", badge)
+                core_recipes[key].setdefault("description", desc)
+
+        core_recipes.update(get_gujarati_recipes())
+        return core_recipes
+
+    def get_all_recipes_summary(self):
+        """Returns lightweight metadata for every recipe to populate Recipe Studio."""
+        db = self.get_recipe_database()
+        items = []
+        for key, rec in db.items():
+            nut = rec.get("nutrition_per_serving", {})
+            ing_list = [
+                f"{int(i['qty']) if i['qty'] == int(i['qty']) else i['qty']} {i['unit']} {i['item']}"
+                for i in rec.get("base_ingredients", [])
+            ]
+            items.append({
+                "dish_key": key,
+                "name": rec.get("name", key.title()),
+                "cuisine": rec.get("cuisine", "indian"),
+                "category": rec.get("category", "indian"),
+                "badge": rec.get("badge", "HOMESTYLE"),
+                "description": rec.get("description", ""),
+                "prep_time": rec.get("prep_time", "10 mins"),
+                "cook_time": rec.get("cook_time", "15 mins"),
+                "servings": rec.get("base_servings", 2),
+                "calories": nut.get("calories", 300),
+                "protein_g": nut.get("protein_g", 10),
+                "carbs_g": nut.get("carbs_g", 40),
+                "fats_g": nut.get("fats_g", 8),
+                "fiber_g": nut.get("fiber_g", 4),
+                "ingredients_text": " ".join(ing_list).lower()
+            })
+        return items
+
+    def get_recipe_for_dish(self, dish_query, servings=None):
         """
         Returns structured recipe dictionary matching dish query.
         Guarantees keys: name, ingredients (list of str), steps, calories, protein_g, carbs_g, fats_g.
@@ -1248,23 +1306,53 @@ class AIDietEngine:
         dish_clean = (dish_query or "").lower().strip()
         db = self.get_recipe_database()
 
+        alias_map = {
+            "dhokla": "khaman_dhokla",
+            "khaman": "khaman_dhokla",
+            "idada": "khatta_dhokla",
+            "locho": "surti_locho",
+            "rotlo": "rotlo_olo",
+            "ringan olo": "rotlo_olo",
+            "tuvar dal": "gujarati_dal",
+            "gol papdi": "sukhdi",
+            "lauki halwa": "dudhi_halwa",
+            "fada lapsi": "lapsi",
+            "buttermilk": "chaas"
+        }
+
         matched_key = None
-        for key, r in db.items():
-            if key in dish_clean or dish_clean in key or r["name"].lower() in dish_clean:
-                matched_key = key
-                break
+        if dish_clean in db:
+            matched_key = dish_clean
+        else:
+            for alias, target in alias_map.items():
+                if alias in dish_clean and target in db:
+                    matched_key = target
+                    break
+
+        if not matched_key:
+            for key in sorted(db.keys(), key=len, reverse=True):
+                r = db[key]
+                key_space = key.replace("_", " ")
+                if key in dish_clean or key_space in dish_clean or dish_clean in key or dish_clean in r["name"].lower() or r["name"].lower() in dish_clean:
+                    matched_key = key
+                    break
 
         if not matched_key:
             matched_key = "khichdi"
 
         rec = db[matched_key].copy()
+        base_servings = float(rec.get("base_servings", 2))
+        target_servings = int(servings) if servings and int(servings) > 0 else int(base_servings)
+        scale = target_servings / base_servings
+        rec["servings"] = target_servings
 
         # Build ingredients as list of strings for API and backward-compatibility
         if "base_ingredients" in rec:
-            rec["ingredients"] = [
-                f"{int(i['qty']) if i['qty'] == int(i['qty']) else i['qty']} {i['unit']} {i['item']}"
-                for i in rec["base_ingredients"]
-            ]
+            rec["ingredients"] = []
+            for i in rec["base_ingredients"]:
+                qty = round(i["qty"] * scale, 2)
+                qty_str = f"{int(qty)}" if qty == int(qty) else f"{qty:g}"
+                rec["ingredients"].append(f"{qty_str} {i['unit']} {i['item']}")
         else:
             rec["ingredients"] = []
 
@@ -1334,24 +1422,46 @@ class AIDietEngine:
         msg = user_message.lower().strip()
         db = self.get_recipe_database()
 
-        # Spellings mapping for common casual spellings
-        spelling_map = {
-            "kichdi": "khichdi", "khichri": "khichdi", "khichadi": "khichdi",
-            "thepala": "thepla", "theplas": "thepla",
-            "pulaav": "pulao", "pulav": "pulao", "biriyani": "biryani",
-            "cheela": "chilla", "chila": "chilla", "besan chilla": "chilla",
-            "chhole": "chole", "rotli": "thepla",
-            "khaman": "kadhi", "dhal": "dal_rice"
-        }
-        for typo, standard in spelling_map.items():
-            if typo in msg:
+        # Spellings mapping for common casual spellings (longest phrases first)
+        spelling_map = [
+            ("khatta dhokla", "khatta_dhokla"), ("white dhokla", "khatta_dhokla"), ("idada", "khatta_dhokla"),
+            ("khaman dhokla", "khaman_dhokla"), ("nylon khaman", "khaman_dhokla"),
+            ("besan chilla", "chilla"), ("ringan olo", "rotlo_olo"), ("ringan no olo", "rotlo_olo"),
+            ("gol papdi", "sukhdi"), ("lauki halwa", "dudhi_halwa"), ("fada lapsi", "lapsi"),
+            ("kichdi", "khichdi"), ("khichri", "khichdi"), ("khichadi", "khichdi"),
+            ("thepala", "thepla"), ("theplas", "thepla"),
+            ("pulaav", "pulao"), ("pulav", "pulao"), ("biriyani", "biryani"),
+            ("cheela", "chilla"), ("chila", "chilla"),
+            ("chhole", "chole"), ("rotli", "thepla"),
+            ("khaman", "khaman_dhokla"), ("dhokla", "khaman_dhokla"),
+            ("rotlo", "rotlo_olo"), ("locho", "surti_locho"),
+            ("buttermilk", "chaas"), ("dhal", "dal_rice")
+        ]
+        for typo, standard in spelling_map:
+            if typo in msg and standard not in msg:
                 msg = msg.replace(typo, standard)
 
         # 1. Check for Full Diet Plan Request
         if any(w in msg for w in ["generate my personalized", "full diet plan", "create diet plan", "generate diet plan", "diet chart", "full day meal schedule", "tailored diet plan"]):
             return {"intent": "EXISTING_DIET_PLAN_FOLLOWUP", "dish": None}
 
-        # 2. Check for Clinical Health/Condition Questions FIRST
+        # 2. Check for Live Web Search / Global Diets / Clinical Conditions / International Foods
+        web_search_triggers = [
+            "search the web", "search web", "google", "look up", "what does research say",
+            "dash diet", "dash", "mediterranean diet", "mediterranean", "ketogenic", "keto",
+            "intermittent fasting", "fasting protocol", "low-fodmap", "fodmap", "paleo", "carnivore",
+            "renal diet", "anti-inflammatory diet", "mind diet",
+            "gerd", "acid reflux", "gout", "uric acid", "hashimoto", "fatty liver", "nafld",
+            "celiac", "crohn", "ibs", "kidney stone", "gallstone", "triglyceride", "arthritis",
+            "shakshuka", "tabbouleh", "tabouli", "kimchi", "ashwagandha", "matcha",
+            "moringa", "apple cider vinegar", "avocado toast", "pho", "hummus", "falafel",
+            "side effects of", "how to make authentic"
+        ]
+        has_local_dish = any(k in msg or k.replace("_", " ") in msg for k in db.keys())
+        if any(w in msg for w in web_search_triggers) and not has_local_dish and not any(h in msg for h in ["gujarati lunch", "normal indian breakfast", "don't have ghee", "replace onion", "healthy evening snacks", "healthy snacks", "snack"]):
+            return {"intent": "WEB_SEARCH_KNOWLEDGE"}
+
+        # 3. Check for Clinical Health/Condition Questions
         if any(w in msg for w in ["blood pressure", "hypertension", "high bp", "diabetes", "blood sugar", "pcos", "pcod", "cholesterol", "thyroid"]):
             return {"intent": "GENERAL_HEALTH_NUTRITION_QUESTION"}
 
@@ -1382,8 +1492,8 @@ class AIDietEngine:
             dish = None
             if context.get("last_suggestions") and len(context["last_suggestions"]) > selected_idx:
                 sug_name = context["last_suggestions"][selected_idx].lower()
-                for key in db.keys():
-                    if key in sug_name:
+                for key in sorted(db.keys(), key=len, reverse=True):
+                    if key in sug_name or key.replace("_", " ") in sug_name:
                         dish = key
                         break
             if not dish:
@@ -1396,8 +1506,8 @@ class AIDietEngine:
 
         if is_mod_command:
             dish = context.get("active_dish") or "khichdi"
-            for key in db.keys():
-                if key in msg:
+            for key in sorted(db.keys(), key=len, reverse=True):
+                if key in msg or key.replace("_", " ") in msg:
                     dish = key
                     break
 
@@ -1426,8 +1536,8 @@ class AIDietEngine:
         # 6. Check for Nutrition Information (e.g. "How many calories does it have?", "Is khichdi healthy?", "Macros in poha")
         if any(w in msg for w in ["how many calories", "how many carbs", "how much protein", "is it healthy", "is khichdi healthy", "nutrition of", "macros in"]):
             dish = context.get("active_dish")
-            for key in db.keys():
-                if key in msg:
+            for key in sorted(db.keys(), key=len, reverse=True):
+                if key in msg or key.replace("_", " ") in msg:
                     dish = key
                     break
             return {"intent": "NUTRITION_INFORMATION", "dish": dish or "khichdi"}
@@ -1463,7 +1573,7 @@ class AIDietEngine:
 
         # 9. Check for Direct Recipe Request (e.g., "Make me khichdi", "I want khichdi", "How to cook dal rice", "Give me oats", "Can you make me pasta")
         found_dish = None
-        for key in db.keys():
+        for key in sorted(db.keys(), key=len, reverse=True):
             if key in msg or key.replace("_", " ") in msg:
                 found_dish = key
                 break
@@ -1532,7 +1642,7 @@ class AIDietEngine:
                 f"• **Healthy Fats:** ~{nut['fats_g']}g\n" \
                 f"• **Dietary Fiber:** ~{nut.get('fiber_g', 5)}g\n" \
                 f"*(Note: Nutritional values are dietary estimates based on standard home portioning)*\n\n" \
-                f"#### 💡 **Smart Health & Eats Tip:**\n{tip}"
+                f"#### 💡 **WellPlate Health Tip:**\n{tip}"
 
         return reply
 
@@ -1547,6 +1657,19 @@ class AIDietEngine:
         intent_data = self.classify_food_intent(user_message, context, user_profile)
         intent = intent_data["intent"]
         db = self.get_recipe_database()
+
+        # -------------------------------------------------------------
+        # 0. LIVE WEB SEARCH & GLOBAL NUTRITION KNOWLEDGE
+        # -------------------------------------------------------------
+        if intent == "WEB_SEARCH_KNOWLEDGE" or any(w in user_message.lower() for w in ["search the web", "search web", "dash diet", "mediterranean diet", "shakshuka", "tabbouleh", "gout", "gerd", "hashimoto", "uric acid"]):
+            web_res = self.web_search_engine.research_and_answer(user_message, user_profile, chat_history)
+            return {
+                "reply": web_res["reply"],
+                "diet_plan": None,
+                "has_plan": False,
+                "intent": "WEB_SEARCH_KNOWLEDGE",
+                "sources": web_res.get("sources", [])
+            }
 
         # -------------------------------------------------------------
         # 1. EXISTING DIET PLAN GENERATION
@@ -1780,16 +1903,30 @@ class AIDietEngine:
             return {"reply": reply, "diet_plan": None, "has_plan": False, "intent": "GENERAL_HEALTH_NUTRITION_QUESTION"}
 
         # -------------------------------------------------------------
-        # 9. GENERAL ASSISTANT GREETING & DEFAULT RESPONSE
+        # 9. GENERAL ASSISTANT GREETING & DYNAMIC WEB RESEARCH FALLBACK
         # -------------------------------------------------------------
-        reply = f"Namaste! I am your **AI Nutritionist & Food Companion**. Based on your profile, your daily targets are **{targets['daily_calories']} kcal**, **{targets['protein_g']}g Protein**, and **{targets['water_liters']}L Water**.\n\n" \
-                "You can talk to me naturally about foods and cooking! For example:\n" \
+        msg_clean = user_message.strip().lower()
+        is_greeting = msg_clean in ["hi", "hello", "hey", "namaste", "good morning", "good evening", "good afternoon", "start", "help", "who are you"]
+        
+        # If user asked a specific query that didn't match a hardcoded intent and isn't just a greeting, research it on the web
+        if len(msg_clean) > 8 and not is_greeting and not any(msg_clean.startswith(g) for g in ["hi ", "hello ", "hey "]):
+            web_res = self.web_search_engine.research_and_answer(user_message, user_profile, chat_history)
+            return {
+                "reply": web_res["reply"],
+                "diet_plan": None,
+                "has_plan": False,
+                "intent": "WEB_SEARCH_KNOWLEDGE",
+                "sources": web_res.get("sources", [])
+            }
+
+        reply = f"Namaste! I am your **WellPlate AI Dietitian & Nutritionist**. Based on your profile, your daily targets are **{targets['daily_calories']} kcal**, **{targets['protein_g']}g Protein**, and **{targets['water_liters']}L Water**.\n\n" \
+                "You can talk to me naturally about any food, recipe, diet, or medical condition! For example:\n" \
                 "• *'Make me khichdi'*\n" \
-                "• *'I have rice and moong dal, what can I make?'*\n" \
-                "• *'Make it high protein'*\n" \
-                "• *'What should I eat for a light dinner?'*\n" \
+                "• *'What is the DASH diet for blood pressure?'*\n" \
+                "• *'How to make authentic Shakshuka?'*\n" \
+                "• *'Can I eat tomatoes if I have high uric acid?'*\n" \
                 "• *'I don't have ghee, what can I use?'*\n\n" \
-                "How can I help you with your meals or nutrition today?"
+                "How can I help you with your health and meals today?"
 
         return {"reply": reply, "diet_plan": None, "has_plan": False, "intent": "GENERAL_FOOD_QUESTION"}
 

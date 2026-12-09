@@ -159,8 +159,8 @@ const SmartHealth = {
       mobileTopBar.innerHTML = `
         <button class="mobile-menu-btn" id="mobile-menu-toggle-btn" aria-label="Open Navigation Menu">☰</button>
         <a href="/dashboard" class="mobile-brand-link">
-          <span class="brand-badge">◒</span>
-          <span>SmartHealth</span>
+          <img src="/static/images/logo.png" alt="WellPlate" class="mobile-brand-img">
+          <span>WellPlate</span>
         </a>
         <div class="mobile-top-actions">
           <a href="/ai-nutritionist" class="mobile-ai-pill">🤖 AI Diet</a>
@@ -247,6 +247,7 @@ const SmartHealth = {
 };
 
 window.SmartHealth = SmartHealth;
+window.WellPlate = SmartHealth;
 
 // Automatically initialize mobile navigation when DOM is ready
 document.addEventListener("DOMContentLoaded", () => {

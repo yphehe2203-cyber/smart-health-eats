@@ -1,4 +1,3 @@
-import pytest
 from backend.ai_diet_engine import AIDietEngine
 
 def test_exact_macro_calculations():

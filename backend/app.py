@@ -1,15 +1,15 @@
 """
-SmartHealth Eats: Main Flask Application & Comprehensive API Gateway
+WellPlate: Eat Smart. Live Well. — Main Flask Application & Comprehensive API Gateway
 """
 import os
 import json
 from functools import wraps
 from pathlib import Path
-from flask import Flask, request, jsonify, session, send_from_directory, render_template, g, redirect
+from flask import Flask, request, jsonify, session, render_template, g
 
 from backend.database import get_db_connection, init_db
 from backend.auth_service import register_user, authenticate_user, get_user_by_id
-from backend.health_engine import process_health_assessment, calculate_bmi, get_bmi_category, calculate_lifestyle_score, get_lifestyle_category
+from backend.health_engine import process_health_assessment
 from backend.ai_diet_engine import AIDietEngine
 from backend.evolution_engine import process_weekly_checkin
 
@@ -634,10 +634,16 @@ def create_app(test_config=None):
             
         return jsonify({"week_plan": days_data}), 200
 
+    @app.route("/api/meals/recipes", methods=["GET"])
+    def api_get_all_recipes():
+        recipes = ai_engine.get_all_recipes_summary()
+        return jsonify({"recipes": recipes, "total": len(recipes)}), 200
+
     @app.route("/api/meals/recipe", methods=["GET"])
     def api_get_recipe():
         dish = request.args.get("dish", "khichdi")
-        recipe_data = ai_engine.get_recipe_for_dish(dish)
+        servings = request.args.get("servings", type=int)
+        recipe_data = ai_engine.get_recipe_for_dish(dish, servings=servings)
         return jsonify({"recipe": recipe_data}), 200
 
     @app.route("/api/meals/apply-diet-plan", methods=["POST"])

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Dietitian & Nutrition Studio — SmartHealth Eats</title>
+  <title>AI Dietitian & Nutrition Studio — WellPlate</title>
+  <link rel="icon" type="image/png" href="/static/images/logo.png">
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="stylesheet" href="/static/css/ai_chat.css">
 </head>
@@ -12,10 +13,10 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <a href="/dashboard" class="sidebar-brand">
-        <span class="brand-badge">◒</span>
-        <span>SmartHealth</span>
+        <img src="/static/images/logo.png" alt="WellPlate" class="brand-logo-img">
+        <span>WellPlate</span>
       </a>
-      <p class="sidebar-kicker">SMART NUTRITION OS</p>
+      <p class="sidebar-kicker">EAT SMART. LIVE WELL.</p>
 
       <nav class="sidebar-nav">
         <a href="/dashboard" class="nav-item">
@@ -62,7 +63,7 @@
           <div class="user-avatar" id="sidebar-user-avatar">AS</div>
           <div class="user-info">
             <strong id="sidebar-user-name">User Account</strong>
-            <small id="sidebar-user-email">user@smarthealth.com</small>
+            <small id="sidebar-user-email">user@wellplate.com</small>
           </div>
         </div>
         <button class="logout-btn" id="sidebar-logout-btn">
@@ -93,11 +94,11 @@
               <div class="chat-assistant-info">
                 <div class="ai-avatar">🤖</div>
                 <div>
-                  <h3>Smart AI Nutritionist</h3>
+                  <h3>WellPlate AI Nutritionist</h3>
                   <p>Trained in precision macronutrients & dietary care</p>
                 </div>
               </div>
-              <span class="badge badge-green">● Active Session</span>
+              <span class="badge badge-green" style="background: rgba(34, 197, 94, 0.12); color: var(--primary); border: 1px solid rgba(34, 197, 94, 0.3); font-weight: 700;">🌐 Live Web Search Active</span>
             </div>
 
             <!-- Messages Area -->
@@ -106,21 +107,25 @@
               <div class="message-row assistant">
                 <div class="ai-avatar" style="width: 32px; height: 32px; font-size: 16px; flex-shrink: 0;">🤖</div>
                 <div class="message-bubble">
-                  <p>Namaste! I am your <strong>AI Nutritionist & Dietitian</strong>. 🥗</p>
-                  <p>I analyze your metabolic stats, health conditions, and cuisine preferences to build realistic, culturally authentic meal plans (like Poha, Thepla, Dal-Roti-Shaak-Bhat, Khichdi-Kadhi, and healthy Indian snacks). Ask me for recipes, food swaps, or personalized dietary advice!</p>
+                  <p>Namaste! I am your <strong>WellPlate AI Dietitian & Nutritionist</strong>. 🥗</p>
+                  <p>I am connected with <strong>Live Web Search & Global Clinical Nutrition Intelligence</strong>. You can ask me <strong>literally anything</strong> about:</p>
+                  <p>• <strong>Any Recipe / Food:</strong> Indian staples (Khichdi, Thepla, Poha) or global dishes (Shakshuka, Tabbouleh, Pho).<br>
+                  • <strong>Global Diets:</strong> DASH, Mediterranean, Keto, Intermittent Fasting, Low-FODMAP, Renal.<br>
+                  • <strong>Any Health Condition:</strong> Diabetes, PCOS, GERD, High Uric Acid/Gout, Hashimoto's, Fatty Liver, Hypertension.<br>
+                  • <strong>Food Swaps & Nutrition Facts:</strong> Calories, brand items, and science-backed benefits.</p>
                 </div>
               </div>
             </div>
 
             <!-- Quick Suggestions Bar -->
             <div class="quick-prompts-bar">
-              <button class="prompt-pill" onclick="sendQuickPrompt('Generate my personalized Indian / Gujarati diet plan')">⚡ Generate Indian Diet Plan</button>
-              <button class="prompt-pill" onclick="sendQuickPrompt('What is a healthy Gujarati lunch with roti, dal, and shaak?')">🍱 Gujarati Lunch Advice</button>
-              <button class="prompt-pill" onclick="sendQuickPrompt('Give me normal healthy Indian breakfast options')">🥣 Indian Breakfasts</button>
-              <button class="prompt-pill" onclick="sendQuickPrompt('What are light Indian dinner options like khichdi?')">🍲 Light Dinner Ideas</button>
-              <button class="prompt-pill" onclick="sendQuickPrompt('Healthy Indian snacks like roasted makhana and chana')">🥜 Indian Snacks</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('What is the DASH diet and how does it lower blood pressure?')">🌐 DASH Diet Search</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('Mediterranean diet protocol for fatty liver & cholesterol')">🔍 Mediterranean Diet</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('How to make Authentic Mediterranean Shakshuka?')">🍳 Shakshuka Recipe</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('Can I eat tomatoes if I have high uric acid or gout?')">🩺 Gout & Uric Acid</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('Generate my personalized Indian / Gujarati diet plan')">⚡ Generate Diet Plan</button>
+              <button class="prompt-pill" onclick="sendQuickPrompt('What is a healthy Gujarati lunch with roti, dal, and shaak?')">🍱 Gujarati Lunch</button>
               <button class="prompt-pill" onclick="sendQuickPrompt('High protein vegetarian foods in Indian households')">🌱 High Protein Veg</button>
-              <button class="prompt-pill" onclick="sendQuickPrompt('I want healthy food without exotic or expensive ingredients')">🔄 Simple Home Foods</button>
             </div>
 
             <!-- Chat Input Form -->
@@ -130,7 +135,7 @@
                   type="text" 
                   id="ai-chat-input" 
                   class="chat-input" 
-                  placeholder="Ask a question or enter your health condition..."
+                  placeholder="Ask anything about recipes, diets, health conditions, or search the web..."
                   autocomplete="off"
                   required
                 >
